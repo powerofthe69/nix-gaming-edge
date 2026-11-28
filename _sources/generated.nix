@@ -24,18 +24,18 @@
   };
   fluxer-desktop-canary = {
     pname = "fluxer-desktop-canary";
-    version = "2026.1124.53524";
+    version = "2026.1128.132738";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1124.53524/tar_gz";
-      sha256 = "sha256-cAKolt46RQVuDoA8vksGY2haCCPulrqmOLirMvBHpZE=";
+      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1128.132738/tar_gz";
+      sha256 = "sha256-hToUtL+8LJXIwSSmdj8kzJAqoIf85THoJ2xfJp5GltU=";
     };
   };
   fluxer-desktop-canary-darwin = {
     pname = "fluxer-desktop-canary-darwin";
-    version = "2026.1124.53524";
+    version = "2026.1128.132738";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1124.53524/zip";
-      sha256 = "sha256-jovCuNMZS6A0MtP5qRkKoE7wUqePnKtFpSMRsKVZ1ug=";
+      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1128.132738/zip";
+      sha256 = "sha256-63Uplk9bPEm/TiiJELAIzL43+D2kDZQfyugMqYuBjhk=";
     };
   };
   fluxer-desktop-darwin = {
@@ -56,31 +56,31 @@
   };
   libdrm = {
     pname = "libdrm";
-    version = "33fab8cbca7f7581e955a675597d14412702edc4";
+    version = "92e145ce8f6aa0d22ed52e29e81845008d53c3d3";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/drm.git";
-      rev = "33fab8cbca7f7581e955a675597d14412702edc4";
+      rev = "92e145ce8f6aa0d22ed52e29e81845008d53c3d3";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-uj5e79ei4i2hOhnrwDRkr8fVGzlYgDLCxYq3lKFr0/E=";
+      sha256 = "sha256-rl2FUsmvGQiWS7hU7ljMRsXsutc6hn3y01iw700I8Rk=";
     };
-    date = "2026-10-27";
+    date = "2026-11-03";
   };
   mesa = {
     pname = "mesa";
-    version = "c5a74793c6a7383158271cc669ecc1174082c9b3";
+    version = "7f6d86918977233af5cdd51e77cbe263c9f37362";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "c5a74793c6a7383158271cc669ecc1174082c9b3";
+      rev = "7f6d86918977233af5cdd51e77cbe263c9f37362";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-m1lrwxJjJTcTiDAiEGvPTGfah7FPqY7Eb2PxTU6qjq8=";
+      sha256 = "sha256-uVwoJ+0P1ZI7L+xR4RGhNCqQiDlBS55WHmFTgnd9y6k=";
     };
-    date = "2026-11-27";
+    date = "2026-11-28";
   };
   modengine3 = {
     pname = "modengine3";
