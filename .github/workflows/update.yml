@@ -19,7 +19,8 @@ jobs:
       - name: Set branch
         id: set-branch
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          # Never commit bumps straight to master (manual dispatch defaults to it); it diverges from nightly.
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.ref_name }}" = "master" ]; then
             echo "branch=nightly" >> $GITHUB_OUTPUT
           else
             echo "branch=${{ github.ref_name }}" >> $GITHUB_OUTPUT
