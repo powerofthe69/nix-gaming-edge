@@ -136,6 +136,32 @@ let
       # 64-bit picks up the bumped wayland via latestPkgs
       basePkgs = if is32bit then pkgs.pkgsi686Linux else latestPkgs;
       gitLibdrm = if is32bit then libdrm32-git else libdrm-git;
+      # "all" minus earthqaic_experimental (Qualcomm Cloud AI): needs flatc + a Hexagon clang.
+      gallium64 = lib.concatStringsSep "," [
+        "asahi"
+        "crocus"
+        "d3d12"
+        "ethosu"
+        "etnaviv"
+        "freedreno"
+        "i915"
+        "iris"
+        "lima"
+        "llvmpipe"
+        "nouveau"
+        "panfrost"
+        "r300"
+        "r600"
+        "radeonsi"
+        "rocket"
+        "softpipe"
+        "svga"
+        "tegra"
+        "v3d"
+        "vc4"
+        "virgl"
+        "zink"
+      ];
     in
     # Pin codegen to python 3.13: python 3.14 uses ~40 MB more RSS per interpreter
     # which has been causing OOMs on my Actions runners.
@@ -241,7 +267,7 @@ let
           # amd-options replaced amdgpu-virtio/amd-use-llvm
           "-Damd-options=use-llvm,virtio"
           "-Dplatforms=x11,wayland"
-          "-Dgallium-drivers=${if is32bit then "radeonsi,zink,llvmpipe,iris" else "all"}"
+          "-Dgallium-drivers=${if is32bit then "radeonsi,zink,llvmpipe,iris" else gallium64}"
           "-Dvulkan-drivers=amd,intel,nouveau${if is32bit then "" else ",swrast"}"
           "-Dvulkan-layers=device-select,overlay"
           "-Dteflon=true"
