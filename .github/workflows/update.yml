@@ -248,13 +248,13 @@ jobs:
           attic login local http://attic:8080 $ATTIC_TOKEN
           attic push tokidoki $(nix-store -qR ./result-*) --ignore-upstream-cache-filter
 
-  # Commit to target branch only when all builds succeed
+  # Commit to target branch only when every self-hosted build succeeds
   commit-changes:
     needs: [update-sources, build]
+    # build.result is not gated here: a hosted row with no runner ends 'cancelled'; the classify step decides.
     if: |
       always() &&
-      needs.update-sources.outputs.any_changed == 'true' &&
-      needs.build.result == 'success'
+      needs.update-sources.outputs.any_changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@main
@@ -266,10 +266,105 @@ jobs:
         with:
           name: updated-sources
 
-      - name: Commit changes
+      # Self-hosted rows must pass. Hosted macOS rows never block: unbuilt (no runner) or failed, their pins roll back.
+      - name: Classify build results
+        id: verdict
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION_CHANGES: ${{ needs.update-sources.outputs.version_changes }}
         run: |
+          set -euo pipefail
+          printf '%s' "$VERSION_CHANGES" > /tmp/version-changes
+
+          gh api --paginate \
+            "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
+            -q '.jobs[] | select(.name | startswith("build (")) | [(.name | capture("^build \\((?<n>[^,)]+)").n), (.conclusion // "none"), (.steps // [] | length)] | @tsv' \
+            > /tmp/build-jobs.tsv
+          if [ ! -s /tmp/build-jobs.tsv ]; then
+            echo "::error::no build jobs found for this run"
+            exit 1
+          fi
+
+          blocked=false
+          rollback=""
+          while IFS=$'\t' read -r row conclusion steps; do
+            if [ "$conclusion" = "success" ]; then
+              continue
+            fi
+            runner=$(jq -r --arg n "$row" '.include[] | select(.name == $n) | .runner | join(",")' packages.json)
+            if [ -z "$runner" ] || [[ "$runner" == *self-hosted* ]]; then
+              echo "::error::$row: build $conclusion"
+              blocked=true
+            else
+              if [ "$steps" -eq 0 ]; then
+                echo "::warning::$row: no hosted runner was assigned; rolling back its unverified pins"
+              else
+                echo "::warning::$row: build $conclusion; rolling back its pins"
+              fi
+              rollback="$rollback $row"
+            fi
+          done < /tmp/build-jobs.tsv
+
+          if [ "$blocked" = true ]; then
+            exit 1
+          fi
+          echo "rollback=${rollback# }" >> "$GITHUB_OUTPUT"
+
+      # Only a darwin pin that built green gets committed; the next run retries the bump.
+      - name: Roll back pins of unverified darwin builds
+        if: steps.verdict.outputs.rollback != ''
+        run: |
+          set -euo pipefail
+          git show HEAD:_sources/generated.json > /tmp/old-generated.json
+          git show HEAD:_sources/generated.nix > /tmp/old-generated.nix
+
+          # Restore one nvfetcher entry in both lockfiles to its committed state
+          restore_nvfetcher() {
+            local old
+            old=$(jq -c --arg n "$1" '.[$n] // empty' /tmp/old-generated.json)
+            if [ -z "$old" ]; then
+              return 0 # new entry, nothing to go back to
+            fi
+            # nvfetcher writes 4-space, key-sorted JSON with no trailing newline
+            jq --indent 4 -S --arg n "$1" --argjson old "$old" '.[$n] = $old' _sources/generated.json > /tmp/generated.json
+            printf '%s' "$(cat /tmp/generated.json)" > _sources/generated.json
+
+            awk -v n="$1" '$0 == "  " n " = {" { p = 1 } p { print } p && $0 == "  };" { exit }' /tmp/old-generated.nix > /tmp/old-entry.nix
+            awk -v n="$1" '
+              $0 == "  " n " = {" { while ((getline l < "/tmp/old-entry.nix") > 0) print l; skip = 1 }
+              skip { if ($0 == "  };") skip = 0; next }
+              { print }' _sources/generated.nix > /tmp/generated.nix
+            mv /tmp/generated.nix _sources/generated.nix
+          }
+
+          dropped=()
+          for row in ${{ steps.verdict.outputs.rollback }}; do
+            case $row in
+              discord-darwin)
+                git checkout HEAD -- pkgs/discord/sources-darwin.json
+                dropped+=(discord-darwin)
+                ;;
+              fluxer-desktop-darwin)
+                for entry in fluxer-desktop-darwin fluxer-desktop-canary-darwin; do
+                  restore_nvfetcher "$entry"
+                  dropped+=("$entry")
+                done
+                ;;
+              *)
+                echo "::error::no rollback rule for hosted row $row"
+                exit 1
+                ;;
+            esac
+          done
+
+          # Drop the rolled-back bumps from the commit message
+          jq -Rr 'split(", ") | map(select((split(": ")[0]) as $n | $ARGS.positional | index($n) | not)) | join(", ")' \
+            --args "${dropped[@]}" < /tmp/version-changes > /tmp/version-changes.new
+          printf '%s' "$(cat /tmp/version-changes.new)" > /tmp/version-changes
+
+      - name: Commit changes
+        run: |
+          VERSION_CHANGES=$(cat /tmp/version-changes)
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A

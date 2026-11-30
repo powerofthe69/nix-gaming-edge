@@ -31,10 +31,19 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          last=$(gh run list --workflow=update.yml --limit 20 \
-            --json status,conclusion \
-            -q 'map(select(.status=="completed")) | .[0].conclusion // ""' 2>/dev/null || echo "")
+          read -r run_id last < <(gh run list --workflow=update.yml --limit 20 \
+            --json status,conclusion,databaseId \
+            -q 'map(select(.status=="completed")) | .[0] | "\(.databaseId // 0) \(.conclusion // "")"' 2>/dev/null || echo "") || true
           echo "last completed update.yml conclusion: ${last:-<none>}"
+          # A run that still committed only went red on a hosted macOS row (no runner / darwin-only failure)
+          if [ "$last" = "failure" ] && [ -n "${run_id:-}" ]; then
+            committed=$(gh api "repos/${{ github.repository }}/actions/runs/$run_id/jobs?per_page=100" \
+              -q '[.jobs[] | select(.name == "commit-changes" and .conclusion == "success")] | length' 2>/dev/null || echo 0)
+            if [ "$committed" != "0" ]; then
+              echo "last update run committed despite its red conclusion; not pausing"
+              last=success
+            fi
+          fi
           if [ "$last" = "failure" ]; then
             echo "::notice::last update run failed — pausing check-inputs until it goes green"
             echo "paused=true" >> "$GITHUB_OUTPUT"
