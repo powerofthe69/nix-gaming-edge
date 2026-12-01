@@ -8,10 +8,10 @@
 {
   epic-games-launcher = {
     pname = "epic-games-launcher";
-    version = "0.123.0%2Bgee1223b";
+    version = "0.124.0%2Bgc7374ae";
     src = fetchurl {
-      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.123.0%2Bgee1223b/Linux/EpicGamesLauncher-x86_64.deb";
-      sha256 = "sha256-H3hjlMr4wvaU54H3H/NLF7x+n53njlEDYstTagBsgwc=";
+      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.124.0%2Bgc7374ae/Linux/EpicGamesLauncher-x86_64.deb";
+      sha256 = "sha256-NW8EcV+WYXYsAFK0c7x5GcLtqc46PQ0d3Yl+CxxOhfE=";
     };
   };
   fluxer-desktop = {
@@ -70,17 +70,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "ea263eeb80f39b83dd6d8b91275f2dcd2ed54c2a";
+    version = "85ce2568c1ce8e58629696ea1e2ba9232ecbdb37";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "ea263eeb80f39b83dd6d8b91275f2dcd2ed54c2a";
+      rev = "85ce2568c1ce8e58629696ea1e2ba9232ecbdb37";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-T2pV/Glsj8/MZNsWvXh7nFqQcCI+dQ1dIkmk9ojpAlw=";
+      sha256 = "sha256-zM8RHJdf4tYO/+q4pJw/9S15kOW9M+RBdFiBCBoX9i0=";
     };
-    date = "2026-11-29";
+    date = "2026-11-30";
   };
   modengine3 = {
     pname = "modengine3";
@@ -140,17 +140,17 @@
   };
   vencord = {
     pname = "vencord";
-    version = "ff5810de5ac334c912321d7528d6d923d28c2db5";
+    version = "02579c42ad40e2beafe1fdab17e3ddcf81c57401";
     src = fetchgit {
       url = "https://github.com/Vendicated/Vencord.git";
-      rev = "ff5810de5ac334c912321d7528d6d923d28c2db5";
+      rev = "02579c42ad40e2beafe1fdab17e3ddcf81c57401";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-dpaRjHgVEv4nT/C1VAzaPV+L2PXWN+pLz5+sOlmZB+s=";
+      sha256 = "sha256-zvXwcq08Sjf0GoG+1/s+Pmn+hF41ZkP5wFjdFaCIa6w=";
     };
-    date = "2026-11-26";
+    date = "2026-11-30";
   };
   vintagestory = {
     pname = "vintagestory";
