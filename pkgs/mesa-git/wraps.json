@@ -60,6 +60,11 @@
         "hash": "sha256-sNKOKT8rjJ0rLRwBk708HL3A0s85aIjcARYvfPnWw/M="
     },
     {
+        "pname": "magma-gpu",
+        "version": "0.1.91",
+        "hash": "sha256-xuGK/pXUlmt4eBwCVRqEr5fJcgUiD39/TTvqsihOpNk="
+    },
+    {
         "pname": "once_cell",
         "version": "1.8.0",
         "hash": "sha256-aS/LY7ZLF1gCngqW7mPgSc6MWUhYfy9yCN8EYl5fa1Y="

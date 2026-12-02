@@ -111,7 +111,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -121,13 +121,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "a0d593804d5b4acbe76f94086613cffcac7c2ff6",
-            "sha256": "sha256-JHVkngTj3tZYeTJJC0BCmdaVnFUwL+BwgTzU0l0AH08=",
+            "rev": "3d0986d139351539566a8320a0d0b661acbdfbb0",
+            "sha256": "sha256-g88PMpMxRzxJTM9qapXVfO62jW20cp73YVXafv21+Uk=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "a0d593804d5b4acbe76f94086613cffcac7c2ff6"
+        "version": "3d0986d139351539566a8320a0d0b661acbdfbb0"
     },
     "modengine3": {
         "cargoLock": null,
@@ -236,7 +236,7 @@
     },
     "vencord": {
         "cargoLock": null,
-        "date": "2026-11-30",
+        "date": "2026-12-02",
         "extract": null,
         "name": "vencord",
         "passthru": null,
@@ -246,13 +246,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "02579c42ad40e2beafe1fdab17e3ddcf81c57401",
-            "sha256": "sha256-zvXwcq08Sjf0GoG+1/s+Pmn+hF41ZkP5wFjdFaCIa6w=",
+            "rev": "5ef41e5ad6b2a43dd0e29f5a7bc9e2e6cf83bde2",
+            "sha256": "sha256-eemUSHpiGYhPIcYe6GeaIHQJOVOH6iQ/VWupHn65w3A=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/Vendicated/Vencord.git"
         },
-        "version": "02579c42ad40e2beafe1fdab17e3ddcf81c57401"
+        "version": "5ef41e5ad6b2a43dd0e29f5a7bc9e2e6cf83bde2"
     },
     "vintagestory": {
         "cargoLock": null,

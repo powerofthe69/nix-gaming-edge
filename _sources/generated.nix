@@ -70,17 +70,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "a0d593804d5b4acbe76f94086613cffcac7c2ff6";
+    version = "3d0986d139351539566a8320a0d0b661acbdfbb0";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "a0d593804d5b4acbe76f94086613cffcac7c2ff6";
+      rev = "3d0986d139351539566a8320a0d0b661acbdfbb0";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-JHVkngTj3tZYeTJJC0BCmdaVnFUwL+BwgTzU0l0AH08=";
+      sha256 = "sha256-g88PMpMxRzxJTM9qapXVfO62jW20cp73YVXafv21+Uk=";
     };
-    date = "2026-12-01";
+    date = "2026-12-02";
   };
   modengine3 = {
     pname = "modengine3";
@@ -140,17 +140,17 @@
   };
   vencord = {
     pname = "vencord";
-    version = "02579c42ad40e2beafe1fdab17e3ddcf81c57401";
+    version = "5ef41e5ad6b2a43dd0e29f5a7bc9e2e6cf83bde2";
     src = fetchgit {
       url = "https://github.com/Vendicated/Vencord.git";
-      rev = "02579c42ad40e2beafe1fdab17e3ddcf81c57401";
+      rev = "5ef41e5ad6b2a43dd0e29f5a7bc9e2e6cf83bde2";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-zvXwcq08Sjf0GoG+1/s+Pmn+hF41ZkP5wFjdFaCIa6w=";
+      sha256 = "sha256-eemUSHpiGYhPIcYe6GeaIHQJOVOH6iQ/VWupHn65w3A=";
     };
-    date = "2026-11-30";
+    date = "2026-12-02";
   };
   vintagestory = {
     pname = "vintagestory";
