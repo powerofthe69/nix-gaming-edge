@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-wuKpiCK2NrM+4gf0PVJNgeHUCME133bomUuZI+ssLxE=",
+            "sha256": "sha256-6pIvqIdfzeggpx0t7pGQ6dUe5outZV88j2nSz7TJiCw=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1129.234426/tar_gz"
+            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1203.195952/tar_gz"
         },
-        "version": "2026.1129.234426"
+        "version": "2026.1203.195952"
     },
     "fluxer-desktop-canary-darwin": {
         "cargoLock": null,
@@ -53,11 +53,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-QJF9rEF4rgNIrlg6t8Fkcd+BEGAfJmPyWaS+L3zxTTU=",
+            "sha256": "sha256-NfTN4LOy9Vtufr/JVftjBREzgl2Rq+xavds9dW82zA8=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1129.234426/zip"
+            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1203.195952/zip"
         },
-        "version": "2026.1129.234426"
+        "version": "2026.1203.195952"
     },
     "fluxer-desktop-darwin": {
         "cargoLock": null,
@@ -83,11 +83,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-O3zvbjx31iYSusNPElsoishnzoUkxjeGvljRHrFNtM8=",
+            "sha256": "sha256-OKUDciNlI/EMmYgwWbaOxDO+zBUuj32/FKzQtptRPaQ=",
             "type": "url",
-            "url": "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-2026.11.23-8717529.zip"
+            "url": "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-2026.12.03-bbec887.zip"
         },
-        "version": "2026.11.23-8717529"
+        "version": "2026.12.03-bbec887"
     },
     "libdrm": {
         "cargoLock": null,
@@ -111,7 +111,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -121,13 +121,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "8d8423cf7837206706e87b668c06912d8b01c93e",
-            "sha256": "sha256-occxa353sKbKekSuWNW9vJL1BM8jHo7xvd6GEuRnFv4=",
+            "rev": "88cac0c436c7fcf6f8b196808aeb525babf84a6b",
+            "sha256": "sha256-Di6ggDtlEu7VaYSFvkYTfrWiOb3vppVxUKj24eqkwZY=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "8d8423cf7837206706e87b668c06912d8b01c93e"
+        "version": "88cac0c436c7fcf6f8b196808aeb525babf84a6b"
     },
     "modengine3": {
         "cargoLock": null,
@@ -236,7 +236,7 @@
     },
     "vencord": {
         "cargoLock": null,
-        "date": "2026-12-02",
+        "date": "2026-12-03",
         "extract": null,
         "name": "vencord",
         "passthru": null,
@@ -246,13 +246,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "5ef41e5ad6b2a43dd0e29f5a7bc9e2e6cf83bde2",
-            "sha256": "sha256-eemUSHpiGYhPIcYe6GeaIHQJOVOH6iQ/VWupHn65w3A=",
+            "rev": "4a96887e7ce14119a5f48b5cf13819fc1908ba3b",
+            "sha256": "sha256-QGNhFolKpFe8gqTsJidMPvG2Hzqc5KsAWA1JTy4eYDk=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/Vendicated/Vencord.git"
         },
-        "version": "5ef41e5ad6b2a43dd0e29f5a7bc9e2e6cf83bde2"
+        "version": "4a96887e7ce14119a5f48b5cf13819fc1908ba3b"
     },
     "vintagestory": {
         "cargoLock": null,

@@ -24,18 +24,18 @@
   };
   fluxer-desktop-canary = {
     pname = "fluxer-desktop-canary";
-    version = "2026.1129.234426";
+    version = "2026.1203.195952";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1129.234426/tar_gz";
-      sha256 = "sha256-wuKpiCK2NrM+4gf0PVJNgeHUCME133bomUuZI+ssLxE=";
+      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1203.195952/tar_gz";
+      sha256 = "sha256-6pIvqIdfzeggpx0t7pGQ6dUe5outZV88j2nSz7TJiCw=";
     };
   };
   fluxer-desktop-canary-darwin = {
     pname = "fluxer-desktop-canary-darwin";
-    version = "2026.1129.234426";
+    version = "2026.1203.195952";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1129.234426/zip";
-      sha256 = "sha256-QJF9rEF4rgNIrlg6t8Fkcd+BEGAfJmPyWaS+L3zxTTU=";
+      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1203.195952/zip";
+      sha256 = "sha256-NfTN4LOy9Vtufr/JVftjBREzgl2Rq+xavds9dW82zA8=";
     };
   };
   fluxer-desktop-darwin = {
@@ -48,10 +48,10 @@
   };
   hytale-launcher = {
     pname = "hytale-launcher";
-    version = "2026.11.23-8717529";
+    version = "2026.12.03-bbec887";
     src = fetchurl {
-      url = "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-2026.11.23-8717529.zip";
-      sha256 = "sha256-O3zvbjx31iYSusNPElsoishnzoUkxjeGvljRHrFNtM8=";
+      url = "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-2026.12.03-bbec887.zip";
+      sha256 = "sha256-OKUDciNlI/EMmYgwWbaOxDO+zBUuj32/FKzQtptRPaQ=";
     };
   };
   libdrm = {
@@ -70,17 +70,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "8d8423cf7837206706e87b668c06912d8b01c93e";
+    version = "88cac0c436c7fcf6f8b196808aeb525babf84a6b";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "8d8423cf7837206706e87b668c06912d8b01c93e";
+      rev = "88cac0c436c7fcf6f8b196808aeb525babf84a6b";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-occxa353sKbKekSuWNW9vJL1BM8jHo7xvd6GEuRnFv4=";
+      sha256 = "sha256-Di6ggDtlEu7VaYSFvkYTfrWiOb3vppVxUKj24eqkwZY=";
     };
-    date = "2026-12-03";
+    date = "2026-12-04";
   };
   modengine3 = {
     pname = "modengine3";
@@ -140,17 +140,17 @@
   };
   vencord = {
     pname = "vencord";
-    version = "5ef41e5ad6b2a43dd0e29f5a7bc9e2e6cf83bde2";
+    version = "4a96887e7ce14119a5f48b5cf13819fc1908ba3b";
     src = fetchgit {
       url = "https://github.com/Vendicated/Vencord.git";
-      rev = "5ef41e5ad6b2a43dd0e29f5a7bc9e2e6cf83bde2";
+      rev = "4a96887e7ce14119a5f48b5cf13819fc1908ba3b";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-eemUSHpiGYhPIcYe6GeaIHQJOVOH6iQ/VWupHn65w3A=";
+      sha256 = "sha256-QGNhFolKpFe8gqTsJidMPvG2Hzqc5KsAWA1JTy4eYDk=";
     };
-    date = "2026-12-02";
+    date = "2026-12-03";
   };
   vintagestory = {
     pname = "vintagestory";
