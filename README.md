@@ -215,6 +215,36 @@ Here is a minimal representation of what your configuration might look like:
 }
 ```
 
+## EAC (CachyOS kernel) — prototype
+
+`nixosModules.eac-cachyos` boots NixOS on CachyOS's prebuilt, CachyOS-signed `linux-cachyos-eac` kernel through
+their signed systemd-boot, which is what Easy Anti-Cheat Linux v2 checks for. Nothing is rebuilt: the kernel, its
+modules and the loader are fetched from CachyOS and installed byte-identical. Untested on real hardware so far.
+
+```nix
+{
+  imports = [ nix-gaming-edge.nixosModules.eac-cachyos ];
+
+  boot.eac-cachyos = {
+    enable = true;
+    # false (default): EAC kernel is the `eac` specialisation; boot it once with `sudo eac-reboot`.
+    # true: EAC kernel is the default entry and the signed loader goes first in the firmware boot order.
+    defaultEntry = false;
+    # With defaultEntry = true: keep the regular kernel as the `nix-kernel` specialisation, or drop it.
+    nixKernelEntry = true;
+    # Use nixpkgs' Mesa on the EAC entry instead of mesa-git (default: same Mesa as the rest of the system).
+    stableMesa = false;
+  };
+}
+```
+
+One-time firmware setup (the module does not do this): Secure Boot on and enforcing, with the CachyOS EAC CA in
+`db`. The certificate is linked into `/var/lib/sbctl/keys/custom/db/` and copied to `EFI/cachyos-eac/` on the ESP.
+From Setup Mode: `sbctl create-keys && sbctl enroll-keys --microsoft --firmware-builtin --custom`.
+
+Limits: systemd-boot only (no lanzaboote yet); `boot.extraModulePackages` are left out of the EAC entry (only
+CachyOS-signed modules load); hibernation and kexec are blocked by lockdown; Epic's EAC service is not installed.
+
 ## Using compat tools outside Steam (Heroic, Lutris, ...)
 
 Steam finds compat tools through `programs.steam.extraCompatPackages`, but other launchers only scan `~/.local/share/Steam/compatibilitytools.d/` on disk. Since compat tools exist in Steam's FHSenv, they aren't exposed to other launchers. A helper is provided to make it easier to use compat tools outside of Steam:

@@ -231,6 +231,8 @@
         mesa-git = ./modules/mesa-git.nix;
         mesa-cache-cleanup = ./modules/mesa-cache-cleanup.nix;
         steam-cleanup = ./modules/steam-cleanup.nix;
+        # Prototype, opt-in: not part of `default`.
+        eac-cachyos = ./modules/eac-cachyos.nix;
         default = {
           imports = with self.nixosModules; [
             mesa-git
