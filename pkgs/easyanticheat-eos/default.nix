@@ -3,21 +3,15 @@
 {
   lib,
   autoPatchelfHook,
-  fetchurl,
+  source, # nvfetcher: easyanticheat-eos
   stdenv,
   systemdMinimal,
 }:
 
 stdenv.mkDerivation {
   pname = "easyanticheat-eos";
-  # From the binary's .note.eac.version; Epic serves an unversioned URL, so a new
-  # release shows up as a hash mismatch here.
-  version = "0.1.7";
-
-  src = fetchurl {
-    url = "https://modules-cdn.eac-prod.on.epicgames.com/service/linux_x64/easyanticheat_eos_setup";
-    sha256 = "f7ca164b189b88197ed8a7041bae54310f51d859ed26853c83703e1be8d4580c";
-  };
+  # Epic serves one unversioned URL; nvfetcher versions it by its Last-Modified stamp.
+  inherit (source) version src;
 
   dontUnpack = true;
 

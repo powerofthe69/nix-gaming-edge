@@ -101,3 +101,27 @@ fetch.url = "https://github.com/open-goal/launcher/releases/download/v$ver/OpenG
 [epic-games-launcher]
 src.cmd = "curl -s https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/stable-target.json | jq -r '.version | sub(\"[+]\"; \"%2B\")'"
 fetch.url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/$ver/Linux/EpicGamesLauncher-x86_64.AppImage"
+
+# EAC Linux v2: CachyOS's prebuilt signed kernel, loader and CA (pacman packages, used as-is).
+# $ver = "<pkgver>-<pkgrel>", read from the mirror's directory listing.
+[linux-cachyos-eac]
+src.cmd = "curl -s https://mirror.cachyos.org/repo/x86_64/cachyos/ | grep -oE 'linux-cachyos-eac-[0-9][0-9a-z.]*-[0-9]+-x86_64\\.pkg\\.tar\\.zst' | sort -uV | tail -1 | sed -E 's/^linux-cachyos-eac-(.*)-x86_64\\.pkg\\.tar\\.zst$/\\1/'"
+fetch.url = "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-$ver-x86_64.pkg.tar.zst"
+
+# Same version as the kernel; only its .config is used.
+[linux-cachyos-eac-headers]
+src.cmd = "curl -s https://mirror.cachyos.org/repo/x86_64/cachyos/ | grep -oE 'linux-cachyos-eac-[0-9][0-9a-z.]*-[0-9]+-x86_64\\.pkg\\.tar\\.zst' | sort -uV | tail -1 | sed -E 's/^linux-cachyos-eac-(.*)-x86_64\\.pkg\\.tar\\.zst$/\\1/'"
+fetch.url = "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-headers-$ver-x86_64.pkg.tar.zst"
+
+[systemd-boot-cachyos-signed]
+src.cmd = "curl -s https://mirror.cachyos.org/repo/x86_64/cachyos/ | grep -oE 'systemd-boot-cachyos-signed-[0-9][0-9a-z._]*-[0-9]+-x86_64\\.pkg\\.tar\\.zst' | sort -uV | tail -1 | sed -E 's/^systemd-boot-cachyos-signed-(.*)-x86_64\\.pkg\\.tar\\.zst$/\\1/'"
+fetch.url = "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-$ver-x86_64.pkg.tar.zst"
+
+[cachyos-eac-signing-key]
+src.cmd = "curl -s https://mirror.cachyos.org/repo/x86_64/cachyos/ | grep -oE 'cachyos-eac-signing-key-[0-9][0-9a-z._]*-[0-9]+-any\\.pkg\\.tar\\.zst' | sort -uV | tail -1 | sed -E 's/^cachyos-eac-signing-key-(.*)-any\\.pkg\\.tar\\.zst$/\\1/'"
+fetch.url = "https://mirror.cachyos.org/repo/x86_64/cachyos/cachyos-eac-signing-key-$ver-any.pkg.tar.zst"
+
+# Epic's EAC Linux v2 service; unversioned URL, so the version is its Last-Modified stamp.
+[easyanticheat-eos]
+src.cmd = "curl -sI https://modules-cdn.eac-prod.on.epicgames.com/service/linux_x64/easyanticheat_eos_setup | grep -i '^last-modified:' | cut -d' ' -f2- | tr -d '\\r' | date -u -f - +%Y%m%d.%H%M%S"
+fetch.url = "https://modules-cdn.eac-prod.on.epicgames.com/service/linux_x64/easyanticheat_eos_setup"

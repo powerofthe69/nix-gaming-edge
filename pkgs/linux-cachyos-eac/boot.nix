@@ -4,18 +4,26 @@
   fetchurl,
   stdenvNoCC,
   zstd,
+  loaderSource, # nvfetcher: systemd-boot-cachyos-signed
+  keySource, # nvfetcher: cachyos-eac-signing-key
 }:
 
 let
-  sources = import ./sources.nix;
+  # The mirror drops superseded versions; CachyOS's archive keeps them.
+  fetch =
+    src:
+    fetchurl {
+      urls = src.urls ++ map (u: "https://archive.cachyos.org/archive/cachyos/${baseNameOf u}") src.urls;
+      hash = src.outputHash;
+    };
 in
 stdenvNoCC.mkDerivation {
   pname = "cachyos-eac-boot";
-  version = sources.systemd-boot.version;
+  version = loaderSource.version;
 
   srcs = [
-    (fetchurl sources.systemd-boot.src)
-    (fetchurl sources.signing-key.src)
+    (fetch loaderSource.src)
+    (fetch keySource.src)
   ];
 
   nativeBuildInputs = [ zstd ];

@@ -219,7 +219,7 @@ Here is a minimal representation of what your configuration might look like:
 
 `nixosModules.eac-cachyos` boots NixOS on CachyOS's prebuilt, CachyOS-signed `linux-cachyos-eac` kernel through
 their signed systemd-boot, which is what Easy Anti-Cheat Linux v2 checks for. Nothing is rebuilt: the kernel, its
-modules and the loader are fetched from CachyOS and installed byte-identical. Untested on real hardware so far.
+modules and the loader are fetched from CachyOS and installed byte-identical.
 
 ```nix
 {
@@ -241,12 +241,41 @@ modules and the loader are fetched from CachyOS and installed byte-identical. Un
 }
 ```
 
-One-time firmware setup (the module does not do this): Secure Boot on and enforcing, with the CachyOS EAC CA in
-`db`. The certificate is linked into `/var/lib/sbctl/keys/custom/db/` and copied to `EFI/cachyos-eac/` on the ESP.
-From Setup Mode: `sbctl create-keys && sbctl enroll-keys --microsoft --firmware-builtin --custom`.
+### Firmware setup (once, by hand)
 
-Limits: systemd-boot only (no lanzaboote yet); `boot.extraModulePackages` are left out of the EAC entry (only
-CachyOS-signed modules load); hibernation and kexec are blocked by lockdown.
+EAC checks which certificate the firmware used to verify the boot, so two things must be true:
+
+1. **The CachyOS EAC CA is in the firmware's `db`.** After the first rebuild the certificate is at
+   `EFI/cachyos-eac/cachyos-eac-ca.der` on the ESP. Either append it to `db` from the firmware's Secure Boot key
+   management page (keeps the factory keys; this is what was tested), or enrol it with sbctl from Setup Mode:
+   `sbctl create-keys && sbctl enroll-keys --microsoft --firmware-builtin --custom` (the module links the
+   certificate into `/var/lib/sbctl/keys/custom/db/`).
+2. **The firmware actually enforces Secure Boot.** Some boards report Secure Boot as enabled but still start
+   unverified files; EAC then fails with "This system's boot keys are not among them". On MSI boards set
+   *Secure Boot Preset* to *Maximum Security* (or *Image Execution Policy* to *Deny Execute*).
+
+Once the firmware enforces, an unsigned NixOS loader and kernel no longer boot. Either make the EAC kernel the
+default (`defaultEntry = true`, optionally `nixKernelEntry = false`) or sign the regular boot chain yourself.
+
+Boot the EAC entry through the firmware entry "NixOS EAC (CachyOS signed)": `sudo eac-reboot` does that once, or
+it is the default with `defaultEntry = true`. Picking the `eac` entry from the regular, unsigned loader's menu
+boots the right kernel but is not a compliant boot.
+
+To check a boot, the firmware must have recorded the CA as a verifier:
+`sudo tpm2_eventlog /sys/kernel/security/tpm0/binary_bios_measurements | grep -c EV_EFI_VARIABLE_AUTHORITY`
+should be non-zero, and `cat /sys/kernel/security/lockdown` should show `[integrity]`.
+
+### Running a game
+
+Enable `service.enable` and list your user in `service.users`. Epic's launcher runs the Windows build through
+Proton and talks to the host service; the `epic-games-launcher` package from this flake has what that needs.
+
+### Limits
+
+- systemd-boot only (no lanzaboote yet).
+- `boot.extraModulePackages` are left out of the EAC entry (only CachyOS-signed modules load).
+- Hibernation and kexec are blocked by lockdown.
+- Tested on one machine (AMD, MSI X870E), to the Fortnite menu.
 
 ## Using compat tools outside Steam (Heroic, Lutris, ...)
 

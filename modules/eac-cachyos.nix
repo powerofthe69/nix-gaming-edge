@@ -11,21 +11,11 @@
 let
   cfg = config.boot.eac-cachyos;
 
-  eacBoot = pkgs.callPackage ../pkgs/linux-cachyos-eac/boot.nix { };
-  # makeOverridable, not callPackage: NixOS overrides the kernel with features/kernelPatches.
-  eacKernel = lib.makeOverridable (import ../pkgs/linux-cachyos-eac) {
-    inherit (pkgs)
-      fetchurl
-      kmod
-      lib
-      runCommand
-      stdenv
-      stdenvNoCC
-      zstd
-      ;
-  };
+  eacPkgs = import ../pkgs/linux-cachyos-eac/packages.nix { inherit pkgs; };
+  eacBoot = eacPkgs.cachyos-eac-boot;
+  eacKernel = eacPkgs.linux-cachyos-eac;
   eacKernelPackages = pkgs.linuxPackagesFor eacKernel;
-  eacService = pkgs.callPackage ../pkgs/easyanticheat-eos { };
+  eacService = eacPkgs.easyanticheat-eos;
 
   esp = config.boot.loader.efi.efiSysMountPoint;
   espDir = "${esp}/EFI/cachyos-eac";

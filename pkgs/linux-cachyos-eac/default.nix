@@ -8,6 +8,8 @@
   stdenv,
   stdenvNoCC,
   zstd,
+  source, # nvfetcher: linux-cachyos-eac
+  headersSource, # nvfetcher: linux-cachyos-eac-headers (only its .config is used)
   # NixOS calls kernel.override with these; accepted and ignored where they cannot apply
   # to a binary. Import with lib.makeOverridable, not callPackage (pkgs.kernelPatches clashes).
   features ? { },
@@ -16,8 +18,17 @@
 }:
 
 let
-  sources = (import ./sources.nix).kernel;
-  inherit (sources) version modDirVersion;
+  # source.version is pacman's <pkgver>-<pkgrel>; the module tree is named after both.
+  version = lib.head (lib.splitString "-" source.version);
+  modDirVersion = "${source.version}-cachyos-eac";
+
+  # The mirror drops superseded versions; CachyOS's archive keeps them.
+  fetch =
+    src:
+    fetchurl {
+      urls = src.urls ++ map (u: "https://archive.cachyos.org/archive/cachyos/${baseNameOf u}") src.urls;
+      hash = src.outputHash;
+    };
 
   # No kernel .config ships in the package, so answer only what NixOS asks at eval time.
   known = {
@@ -39,7 +50,7 @@ let
   configfile =
     runCommand "linux-cachyos-eac-config-${version}"
       {
-        src = fetchurl sources.headers;
+        src = fetch headersSource.src;
         nativeBuildInputs = [ zstd ];
       }
       ''
@@ -50,7 +61,7 @@ stdenvNoCC.mkDerivation {
   pname = "linux-cachyos-eac";
   inherit version;
 
-  src = fetchurl sources.src;
+  src = fetch source.src;
 
   nativeBuildInputs = [
     kmod

@@ -121,6 +121,8 @@
           epic-games-launcher = pkgs.callPackage ./pkgs/epic-games-launcher {
             source = nvSources.epic-games-launcher;
           };
+
+          eacPkgs = import ./pkgs/linux-cachyos-eac/packages.nix { inherit pkgs nvSources; };
         in
         {
           # Mesa-git
@@ -156,6 +158,9 @@
 
           # Epic Games Launcher
           inherit epic-games-launcher;
+
+          # EAC Linux v2 (CachyOS signed kernel + loader, Epic service); used by nixosModules.eac-cachyos
+          inherit (eacPkgs) cachyos-eac-boot easyanticheat-eos linux-cachyos-eac;
 
           # ModEngine 3
           inherit modengine3;

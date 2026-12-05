@@ -15,6 +15,13 @@
       ]
     },
     {
+      "name": "eac-cachyos",
+      "packages": "linux-cachyos-eac cachyos-eac-boot easyanticheat-eos",
+      "runner": [
+        "self-hosted"
+      ]
+    },
+    {
       "name": "epic-games-launcher",
       "packages": "epic-games-launcher",
       "runner": [
