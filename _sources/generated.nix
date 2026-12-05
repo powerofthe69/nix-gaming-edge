@@ -6,6 +6,22 @@
   dockerTools,
 }:
 {
+  cachyos-eac-signing-key = {
+    pname = "cachyos-eac-signing-key";
+    version = "1-2";
+    src = fetchurl {
+      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/cachyos-eac-signing-key-1-2-any.pkg.tar.zst";
+      sha256 = "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0=";
+    };
+  };
+  easyanticheat-eos = {
+    pname = "easyanticheat-eos";
+    version = "20261202.123531";
+    src = fetchurl {
+      url = "https://modules-cdn.eac-prod.on.epicgames.com/service/linux_x64/easyanticheat_eos_setup";
+      sha256 = "sha256-98oWSxibiBl+2KcEG65UMQ9R2FntJoU8g3A+G+jUWAw=";
+    };
+  };
   epic-games-launcher = {
     pname = "epic-games-launcher";
     version = "0.129.0%2Bgd00e274";
@@ -68,19 +84,35 @@
     };
     date = "2026-11-03";
   };
+  linux-cachyos-eac = {
+    pname = "linux-cachyos-eac";
+    version = "7.3.7-3";
+    src = fetchurl {
+      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-7.3.7-3-x86_64.pkg.tar.zst";
+      sha256 = "sha256-HwFpVfMGTW0ui8KSYP62ps7hXAXOqGVqk1t1kNNNTMM=";
+    };
+  };
+  linux-cachyos-eac-headers = {
+    pname = "linux-cachyos-eac-headers";
+    version = "7.3.7-3";
+    src = fetchurl {
+      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-headers-7.3.7-3-x86_64.pkg.tar.zst";
+      sha256 = "sha256-ti47O9YNXcJ2No9Z6FB6GKnHRYm3Id+Hf8iPH+nbyF8=";
+    };
+  };
   mesa = {
     pname = "mesa";
-    version = "88cac0c436c7fcf6f8b196808aeb525babf84a6b";
+    version = "14a8017aafb87f471b43274912ca75947c04c6a1";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "88cac0c436c7fcf6f8b196808aeb525babf84a6b";
+      rev = "14a8017aafb87f471b43274912ca75947c04c6a1";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-Di6ggDtlEu7VaYSFvkYTfrWiOb3vppVxUKj24eqkwZY=";
+      sha256 = "sha256-tBMW2CTk50pgH3+Bt7oBT4lNew7KH/psrKNRk3zruhY=";
     };
-    date = "2026-12-04";
+    date = "2026-12-05";
   };
   modengine3 = {
     pname = "modengine3";
@@ -136,6 +168,14 @@
     src = fetchurl {
       url = "https://github.com/pseudoregalia-modding/rando/archive/1.8.6.tar.gz";
       sha256 = "sha256-viI3nxgwdTxH3m4dG564Lay45Q2m1AUlelYsABAdt/Q=";
+    };
+  };
+  systemd-boot-cachyos-signed = {
+    pname = "systemd-boot-cachyos-signed";
+    version = "262.2_1-1";
+    src = fetchurl {
+      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst";
+      sha256 = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY=";
     };
   };
   vencord = {

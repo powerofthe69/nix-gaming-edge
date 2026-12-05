@@ -1,4 +1,34 @@
 {
+    "cachyos-eac-signing-key": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "cachyos-eac-signing-key",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0=",
+            "type": "url",
+            "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/cachyos-eac-signing-key-1-2-any.pkg.tar.zst"
+        },
+        "version": "1-2"
+    },
+    "easyanticheat-eos": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "easyanticheat-eos",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-98oWSxibiBl+2KcEG65UMQ9R2FntJoU8g3A+G+jUWAw=",
+            "type": "url",
+            "url": "https://modules-cdn.eac-prod.on.epicgames.com/service/linux_x64/easyanticheat_eos_setup"
+        },
+        "version": "20261202.123531"
+    },
     "epic-games-launcher": {
         "cargoLock": null,
         "date": null,
@@ -109,9 +139,39 @@
         },
         "version": "92e145ce8f6aa0d22ed52e29e81845008d53c3d3"
     },
+    "linux-cachyos-eac": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "linux-cachyos-eac",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-HwFpVfMGTW0ui8KSYP62ps7hXAXOqGVqk1t1kNNNTMM=",
+            "type": "url",
+            "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-7.3.7-3-x86_64.pkg.tar.zst"
+        },
+        "version": "7.3.7-3"
+    },
+    "linux-cachyos-eac-headers": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "linux-cachyos-eac-headers",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-ti47O9YNXcJ2No9Z6FB6GKnHRYm3Id+Hf8iPH+nbyF8=",
+            "type": "url",
+            "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-headers-7.3.7-3-x86_64.pkg.tar.zst"
+        },
+        "version": "7.3.7-3"
+    },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-04",
+        "date": "2026-12-05",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -121,13 +181,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "88cac0c436c7fcf6f8b196808aeb525babf84a6b",
-            "sha256": "sha256-Di6ggDtlEu7VaYSFvkYTfrWiOb3vppVxUKj24eqkwZY=",
+            "rev": "14a8017aafb87f471b43274912ca75947c04c6a1",
+            "sha256": "sha256-tBMW2CTk50pgH3+Bt7oBT4lNew7KH/psrKNRk3zruhY=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "88cac0c436c7fcf6f8b196808aeb525babf84a6b"
+        "version": "14a8017aafb87f471b43274912ca75947c04c6a1"
     },
     "modengine3": {
         "cargoLock": null,
@@ -233,6 +293,21 @@
             "url": "https://github.com/pseudoregalia-modding/rando/archive/1.8.6.tar.gz"
         },
         "version": "1.8.6"
+    },
+    "systemd-boot-cachyos-signed": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "systemd-boot-cachyos-signed",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY=",
+            "type": "url",
+            "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst"
+        },
+        "version": "262.2_1-1"
     },
     "vencord": {
         "cargoLock": null,
