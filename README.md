@@ -62,6 +62,8 @@ Other packages that were mostly for me:
 
 - `discord` (and `vencord`): this installs stable Discord with a nightly build of Vencord injected. I started maintaining this myself after the 0.121 Discord update broke Vencord and the nixpkgs version lagged behind upstream's fix. Pulled directly from the official Discord tarball and the Vencord git repo. Also built for `aarch64-darwin` from the official macOS distro, so the Mac and Linux pins never drift.
 
+- `linux-cachyos-eac`, `cachyos-eac-boot` and `easyanticheat-eos`: CachyOS's prebuilt signed kernel and loader and Epic's Easy Anti-Cheat service, repackaged unmodified for the `eac-cachyos` module (see "EAC (CachyOS kernel)" below). They are not meant to be installed on their own.
+
 - `epic-games-launcher`: this installs the official Epic Games Launcher (the new Tauri-based EGLv2 preview) from Epic's native Linux AppImage inside its own FHSenv. Like Steam, the packaged AppImage only seeds a copy in `~/.local/share/epic-games-launcher`, which the launcher then self-updates.
 
 - `fluxer-desktop` (stable) and `fluxer-desktop-canary`: these install the official prebuilt Fluxer desktop clients from upstream. Fluxer is an alternative chat service to Discord that can be self-hosted. I intend to use it over Discord when the refactor is complete. Also built for `aarch64-darwin` from the upstream `.app` zip. Each tracks its own upstream release feed.
@@ -215,7 +217,7 @@ Here is a minimal representation of what your configuration might look like:
 }
 ```
 
-## EAC (CachyOS kernel) — prototype
+## EAC (CachyOS kernel) — experimental
 
 `nixosModules.eac-cachyos` boots NixOS on CachyOS's prebuilt, CachyOS-signed `linux-cachyos-eac` kernel through
 their signed systemd-boot, which is what Easy Anti-Cheat Linux v2 checks for. Nothing is rebuilt: the kernel, its
@@ -234,6 +236,9 @@ modules and the loader are fetched from CachyOS and installed byte-identical.
     nixKernelEntry = true;
     # Use nixpkgs' Mesa on the EAC entry instead of mesa-git (default: same Mesa as the rest of the system).
     stableMesa = false;
+    # Put the signed loader at every loader path too, so an enforcing firmware never tries an
+    # unsigned one first (default: same as defaultEntry).
+    replaceLoaders = true;
     # Epic's EAC service (unfree, runs as root), only on the EAC entry.
     service.enable = true;
     service.users = [ "alice" ];
@@ -263,7 +268,7 @@ boots the right kernel but is not a compliant boot.
 
 To check a boot, the firmware must have recorded the CA as a verifier:
 `sudo tpm2_eventlog /sys/kernel/security/tpm0/binary_bios_measurements | grep -c EV_EFI_VARIABLE_AUTHORITY`
-should be non-zero, and `cat /sys/kernel/security/lockdown` should show `[integrity]`.
+(from `tpm2-tools`) should be non-zero, and `cat /sys/kernel/security/lockdown` should show `[integrity]`.
 
 ### Running a game
 

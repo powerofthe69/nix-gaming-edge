@@ -1,5 +1,4 @@
-# PROTOTYPE. Boots NixOS on CachyOS's prebuilt, signed EAC kernel so the system can meet
-# Easy Anti-Cheat Linux v2's signed-boot requirements. See README "EAC (CachyOS kernel)".
+# Boots NixOS on CachyOS's prebuilt, signed EAC kernel to meet EACv2's boot requirements.
 {
   config,
   lib,
@@ -24,7 +23,7 @@ let
   hasMesaGit = options ? drivers && options.drivers ? mesa-git;
   is32Bit = pkgs.stdenv.hostPlatform.isx86_64;
 
-  # Verbatim from CachyOS's eac-setup, minus lsm= (set through security.lsm below).
+  # Verbatim from CachyOS's eac-setup, minus lsm (set through security.lsm below).
   eacKernelParams = [
     "lockdown=integrity"
     "iommu.passthrough=0"
@@ -52,6 +51,13 @@ let
         cmp -s ${eacBoot}/$f ${espDir}/$f || install -Dm0644 ${eacBoot}/$f ${espDir}/$f
       done
 
+      ${lib.optionalString cfg.replaceLoaders ''
+        # Every firmware entry then starts the signed loader, whatever order the firmware picks.
+        for dst in ${esp}/EFI/systemd/systemd-bootx64.efi ${esp}/EFI/BOOT/BOOTX64.EFI; do
+          cmp -s ${eacBoot}/systemd-bootx64.efi "$dst" || install -Dm0644 ${eacBoot}/systemd-bootx64.efi "$dst"
+        done
+      ''}
+
       ${lib.optionalString (cfg.firmwareEntry.enable && config.boot.loader.efi.canTouchEfiVariables) ''
         label=${lib.escapeShellArg cfg.firmwareEntry.label}
         bootnum() { efibootmgr | sed -n "s/^Boot\([0-9A-Fa-f]\{4\}\)\*\? $label.*/\1/p" | head -n1; }
@@ -63,8 +69,7 @@ let
             --label "$label" --loader '${loaderPath}'
         fi
 
-        # First in BootOrder when the EAC kernel is the default, last otherwise: some firmware
-        # (MSI) hides entries that are not in BootOrder from its boot menu.
+        # First in BootOrder when the EAC kernel is the default, last otherwise
         num=$(bootnum)
         order=$(efibootmgr | sed -n 's/^BootOrder: //p')
         rest=$(echo "$order" | tr ',' '\n' | grep -vix "$num" | paste -sd, || true)
@@ -109,7 +114,7 @@ let
 in
 {
   options.boot.eac-cachyos = {
-    enable = lib.mkEnableOption "booting CachyOS's signed kernel for Easy Anti-Cheat Linux v2 (prototype)";
+    enable = lib.mkEnableOption "booting CachyOS's signed kernel for Easy Anti-Cheat Linux v2 (experimental)";
 
     defaultEntry = lib.mkOption {
       type = lib.types.bool;
@@ -137,6 +142,17 @@ in
       description = ''
         Use nixpkgs' Mesa on the EAC entry even if `drivers.mesa-git` is enabled.
         By default the EAC entry keeps whatever Mesa the rest of the system uses.
+      '';
+    };
+
+    replaceLoaders = lib.mkOption {
+      type = lib.types.bool;
+      default = cfg.defaultEntry;
+      defaultText = lib.literalExpression "config.boot.eac-cachyos.defaultEntry";
+      description = ''
+        Also install the signed loader over NixOS's own systemd-boot and the fallback
+        `EFI/BOOT/BOOTX64.EFI`. An enforcing firmware otherwise reports a Secure Boot violation
+        for each unsigned loader it tries before reaching the signed one.
       '';
     };
 
