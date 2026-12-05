@@ -96,8 +96,8 @@ fetch.url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/$ver/zip"
 src.cmd = "curl -s https://api.github.com/repos/open-goal/launcher/releases/latest | jq -r '.tag_name | ltrimstr(\"v\")'"
 fetch.url = "https://github.com/open-goal/launcher/releases/download/v$ver/OpenGOAL-Launcher_$ver_amd64.AppImage"
 
-# Epic Games Launcher (EGLv2, Tauri) - official Linux .deb (AppImage pulled 2026-11)
+# Epic Games Launcher (EGLv2, Tauri) - official Linux AppImage
 # Version is pre-encoded ("+" -> "%2B", or the CDN 403s) so the hash comes from the exact URL fetched
 [epic-games-launcher]
 src.cmd = "curl -s https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/stable-target.json | jq -r '.version | sub(\"[+]\"; \"%2B\")'"
-fetch.url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/$ver/Linux/EpicGamesLauncher-x86_64.deb"
+fetch.url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/$ver/Linux/EpicGamesLauncher-x86_64.AppImage"

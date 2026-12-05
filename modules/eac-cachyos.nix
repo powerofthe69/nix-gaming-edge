@@ -25,6 +25,7 @@ let
       ;
   };
   eacKernelPackages = pkgs.linuxPackagesFor eacKernel;
+  eacService = pkgs.callPackage ../pkgs/easyanticheat-eos { };
 
   esp = config.boot.loader.efi.efiSysMountPoint;
   espDir = "${esp}/EFI/cachyos-eac";
@@ -72,12 +73,12 @@ let
             --label "$label" --loader '${loaderPath}'
         fi
 
-        # First in BootOrder when the EAC kernel is the default, absent from it otherwise
-        # (BootNext, used by eac-reboot, does not need the entry in BootOrder).
+        # First in BootOrder when the EAC kernel is the default, last otherwise: some firmware
+        # (MSI) hides entries that are not in BootOrder from its boot menu.
         num=$(bootnum)
         order=$(efibootmgr | sed -n 's/^BootOrder: //p')
         rest=$(echo "$order" | tr ',' '\n' | grep -vix "$num" | paste -sd, || true)
-        want=${if cfg.defaultEntry then ''"$num''${rest:+,$rest}"'' else ''"$rest"''}
+        want=${if cfg.defaultEntry then ''"$num''${rest:+,$rest}"'' else ''"''${rest:+$rest,}$num"''}
         if [ -n "$want" ] && [ "$want" != "$order" ]; then
           efibootmgr --quiet --bootorder "$want"
         fi
@@ -98,10 +99,11 @@ let
     text = ''
       [ "$(id -u)" = 0 ] || { echo "eac-reboot: run as root" >&2; exit 1; }
 
-      spec=$(realpath -e /run/current-system/specialisation/eac 2>/dev/null) || {
-        echo "eac-reboot: the running system has no 'eac' specialisation (already booted into it?)" >&2
-        exit 1
-      }
+      # Already inside the eac specialisation (e.g. picked from the unsigned loader's menu):
+      # it has no nested specialisation, so re-enter the booted system through the signed loader.
+      spec=$(realpath -e /run/current-system/specialisation/eac 2>/dev/null) \
+        || spec=$(sed -n 's|.*\binit=\(/nix/store/[^ ]*-eac-[^ /]*\)/init.*|\1|p' /proc/cmdline)
+      [ -n "$spec" ] || { echo "eac-reboot: the running system has no 'eac' specialisation" >&2; exit 1; }
       entry=$(grep -lF "init=$spec/init" ${esp}/loader/entries/*.conf | head -n1)
       [ -n "$entry" ] || { echo "eac-reboot: no boot entry for $spec" >&2; exit 1; }
 
@@ -158,6 +160,23 @@ in
         type = lib.types.str;
         default = "NixOS EAC (CachyOS signed)";
         description = "Label of the firmware boot entry.";
+      };
+    };
+
+    service = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = ''
+          Run Epic's Easy Anti-Cheat service (unfree, prebuilt, runs as root, socket-activated
+          when a protected game starts) on the EAC entry. Units mirror the ones Epic's installer writes.
+        '';
+      };
+      users = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [ ];
+        example = [ "alice" ];
+        description = "Users allowed to connect to the service (Epic's `authorizeuser`), re-applied every boot.";
       };
     };
 
@@ -237,6 +256,48 @@ in
         warnings = lib.optional (config.boot.extraModulePackages != [ ]) ''
           boot.eac-cachyos: ${toString (lib.length config.boot.extraModulePackages)} package(s) in boot.extraModulePackages are left out of the EAC entry (only CachyOS-signed modules load there).
         '';
+      })
+
+      (lib.mkIf (cfg.active && cfg.service.enable) {
+        environment.systemPackages = [ eacService ];
+
+        systemd.sockets.easyanticheat_eos = {
+          description = "Easy Anti-Cheat (Epic Online Services) socket";
+          wantedBy = [ "sockets.target" ];
+          socketConfig.ListenSequentialPacket = "@easyanticheat_eos";
+        };
+
+        systemd.services.easyanticheat_eos = {
+          description = "Easy Anti-Cheat (Epic Online Services)";
+          requires = [ "easyanticheat_eos.socket" ];
+          environment.EAC_MODE_SERVICE = "1";
+          startLimitIntervalSec = 10;
+          startLimitBurst = 20;
+          serviceConfig = {
+            ExecStart = lib.getExe eacService;
+            Type = "notify";
+            NotifyAccess = "main";
+            NonBlocking = true;
+            TimeoutStartSec = 10;
+            StateDirectory = "easyanticheat_eos";
+          };
+        };
+
+        # State may not persist (impermanence), so authorise on every boot.
+        systemd.services.easyanticheat-eos-authorize = lib.mkIf (cfg.service.users != [ ]) {
+          description = "Authorise users for Easy Anti-Cheat";
+          wantedBy = [ "multi-user.target" ];
+          before = [ "easyanticheat_eos.service" ];
+          path = [ pkgs.coreutils ];
+          serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+            StateDirectory = "easyanticheat_eos";
+          };
+          script = lib.concatMapStringsSep "\n" (
+            u: "${lib.getExe eacService} authorizeuser --uid=$(id -u ${lib.escapeShellArg u})"
+          ) cfg.service.users;
+        };
       })
 
       (lib.mkIf (cfg.active && cfg.stableMesa) (
