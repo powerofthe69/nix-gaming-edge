@@ -53,11 +53,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-m8M08xRc41LXSWLnhjkGEQY5VmjA3Iui/y263PlToJc=",
+            "sha256": "sha256-l/MmsdHOYPvS2EjR/7M0/oFL7bllzZSsLz5BtaWubYY=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/stable/linux/x64/2026.1129.234430/tar_gz"
+            "url": "https://pkgs.fluxer.com/desktop/stable/linux/x64/2026.1206.41017/tar_gz"
         },
-        "version": "2026.1129.234430"
+        "version": "2026.1206.41017"
     },
     "fluxer-desktop-canary": {
         "cargoLock": null,
@@ -68,11 +68,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-6pIvqIdfzeggpx0t7pGQ6dUe5outZV88j2nSz7TJiCw=",
+            "sha256": "sha256-8TPq2/iiRGW4QuXq5J7bMtUUMgYsX8JT72GZJO8W4ow=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1203.195952/tar_gz"
+            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1205.230414/tar_gz"
         },
-        "version": "2026.1203.195952"
+        "version": "2026.1205.230414"
     },
     "fluxer-desktop-canary-darwin": {
         "cargoLock": null,
@@ -83,11 +83,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-NfTN4LOy9Vtufr/JVftjBREzgl2Rq+xavds9dW82zA8=",
+            "sha256": "sha256-PvzPSspRrhEk2Q+8E9srmBmNYX75T3/X/1kOwMAczlE=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1203.195952/zip"
+            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1205.230414/zip"
         },
-        "version": "2026.1203.195952"
+        "version": "2026.1205.230414"
     },
     "fluxer-desktop-darwin": {
         "cargoLock": null,
@@ -98,11 +98,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-+7Cy8KBEpRwleKVk8bEqs0k6J9raLWaIupG89moO6LE=",
+            "sha256": "sha256-gx7DAT86WoKwSp12r7ZBXIb6cqRT74dmZv7qsybE3UA=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/stable/darwin/arm64/2026.1129.234430/zip"
+            "url": "https://pkgs.fluxer.com/desktop/stable/darwin/arm64/2026.1206.41017/zip"
         },
-        "version": "2026.1129.234430"
+        "version": "2026.1206.41017"
     },
     "hytale-launcher": {
         "cargoLock": null,
@@ -171,7 +171,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-05",
+        "date": "2026-12-06",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -181,13 +181,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "d2ae4da1934822f2e486e1a69127f6d1c67f23c3",
-            "sha256": "sha256-SB87IxzyCCx3i/0wQgPxIM3pxxpxX93xS2ZgorXGzM4=",
+            "rev": "237a6ae3ac5b6217c9011d62b8f04e042ec51674",
+            "sha256": "sha256-ks5T6+SBwWP1jVb9c4ziFuqvUfLV17BfaMqxY0oAM3U=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "d2ae4da1934822f2e486e1a69127f6d1c67f23c3"
+        "version": "237a6ae3ac5b6217c9011d62b8f04e042ec51674"
     },
     "modengine3": {
         "cargoLock": null,
@@ -311,7 +311,7 @@
     },
     "vencord": {
         "cargoLock": null,
-        "date": "2026-12-03",
+        "date": "2026-12-05",
         "extract": null,
         "name": "vencord",
         "passthru": null,
@@ -321,13 +321,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "4a96887e7ce14119a5f48b5cf13819fc1908ba3b",
-            "sha256": "sha256-QGNhFolKpFe8gqTsJidMPvG2Hzqc5KsAWA1JTy4eYDk=",
+            "rev": "cc016948815d3eec824860949d1a53d7d428a807",
+            "sha256": "sha256-VQby2QDQ7qu3d0AbOzq1APieWyZhawLNeHfuxYJrAMc=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/Vendicated/Vencord.git"
         },
-        "version": "4a96887e7ce14119a5f48b5cf13819fc1908ba3b"
+        "version": "cc016948815d3eec824860949d1a53d7d428a807"
     },
     "vintagestory": {
         "cargoLock": null,
