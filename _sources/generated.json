@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-GNbM//lMC7ZaT5/EJAAeZCNjii0IC41T+TkiknMdBYo=",
+            "sha256": "sha256-90JImWtCgARa4uLMTEXJhZRioAm7LFW39KMuJ3DqYT4=",
             "type": "url",
-            "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.129.0%2Bgd00e274/Linux/EpicGamesLauncher-x86_64.AppImage"
+            "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.130.0%2Bge0f031e/Linux/EpicGamesLauncher-x86_64.AppImage"
         },
-        "version": "0.129.0%2Bgd00e274"
+        "version": "0.130.0%2Bge0f031e"
     },
     "fluxer-desktop": {
         "cargoLock": null,
@@ -171,7 +171,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-06",
+        "date": "2026-12-08",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -181,13 +181,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "237a6ae3ac5b6217c9011d62b8f04e042ec51674",
-            "sha256": "sha256-ks5T6+SBwWP1jVb9c4ziFuqvUfLV17BfaMqxY0oAM3U=",
+            "rev": "1b3cfd4035298bb141d8d14e4e45f34d1afb2ebd",
+            "sha256": "sha256-F49qehYvQW1drykE0VRW7MlY5WWAoGWQiVx9kTmvoV8=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "237a6ae3ac5b6217c9011d62b8f04e042ec51674"
+        "version": "1b3cfd4035298bb141d8d14e4e45f34d1afb2ebd"
     },
     "modengine3": {
         "cargoLock": null,
