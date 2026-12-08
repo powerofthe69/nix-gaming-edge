@@ -4,6 +4,10 @@
   lib,
   source, # Source from nvfetcher
   writeShellScript,
+  # Like steam.override: extra packages inside the launcher's FHS env, and environment variables
+  # for the launcher and the games it starts (e.g. extraPkgs = p: [ p.mangohud ]; extraEnv.MANGOHUD = true;).
+  extraEnv ? { },
+  extraPkgs ? pkgs: [ ],
 }:
 
 let
@@ -28,7 +32,8 @@ buildFHSEnv (
         pkgs.gnutls
         pkgs.python3
         pkgs.sdl3
-      ];
+      ]
+      ++ extraPkgs pkgs;
 
     runScript = writeShellScript "epic-games-launcher-run" ''
       set -euo pipefail
@@ -58,6 +63,10 @@ buildFHSEnv (
         rmdir "$tmp"
       fi
 
+      ${lib.toShellVars extraEnv}
+      ${lib.optionalString (
+        extraEnv != { }
+      ) "export ${lib.concatStringsSep " " (lib.attrNames extraEnv)}"}
       export APPIMAGE="$APPIMAGE_PATH" APPDIR
       export APPIMAGE_EXTRACT_AND_RUN=1
       exec "$APPDIR/AppRun" "$@"

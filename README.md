@@ -64,7 +64,7 @@ Other packages that were mostly for me:
 
 - `linux-cachyos-eac`, `cachyos-eac-boot` and `easyanticheat-eos`: CachyOS's prebuilt signed kernel and loader and Epic's Easy Anti-Cheat service, repackaged unmodified for the `eac-cachyos` module (see "EAC (CachyOS kernel)" below). They are not meant to be installed on their own.
 
-- `epic-games-launcher`: this installs the official Epic Games Launcher (the new Tauri-based EGLv2 preview) from Epic's native Linux AppImage inside its own FHSenv. Like Steam, the packaged AppImage only seeds a copy in `~/.local/share/epic-games-launcher`, which the launcher then self-updates.
+- `epic-games-launcher`: this installs the official Epic Games Launcher (the new Tauri-based EGLv2 preview) from Epic's native Linux AppImage inside its own FHSenv. Like Steam, the packaged AppImage only seeds a copy in `~/.local/share/epic-games-launcher`, which the launcher then self-updates. Like `steam.override`, it takes `extraPkgs` and `extraEnv` for things the launched games should see, e.g. `epic-games-launcher.override { extraPkgs = p: [ p.mangohud ]; extraEnv.MANGOHUD = true; }`.
 
 - `fluxer-desktop` (stable) and `fluxer-desktop-canary`: these install the official prebuilt Fluxer desktop clients from upstream. Fluxer is an alternative chat service to Discord that can be self-hosted. I intend to use it over Discord when the refactor is complete. Also built for `aarch64-darwin` from the upstream `.app` zip. Each tracks its own upstream release feed.
 
@@ -216,6 +216,30 @@ Here is a minimal representation of what your configuration might look like:
   };
 }
 ```
+
+## Epic Games Launcher module
+
+`nixosModules.epic-games-launcher` installs the launcher the way `programs.steam` does, with one place for the
+environment and packages its games should see. Epic's launcher has no per-game environment setting and runs
+Proton directly (no Steam runtime), so this is where Proton, DXVK and Wine variables and Vulkan layers go.
+
+```nix
+{
+  imports = [ nix-gaming-edge.nixosModules.epic-games-launcher ];
+
+  programs.epic-games-launcher = {
+    enable = true;
+    extraEnv = {
+      MANGOHUD = true;
+      PROTON_ENABLE_WAYLAND = true;
+    };
+    extraPackages = [ pkgs.mangohud ];
+  };
+}
+```
+
+The Proton build itself is chosen and downloaded by the launcher (GE-Proton, into
+`~/.local/share/com.epicgames.eglv2/compat/runtime`); it cannot be pointed at a Nix-packaged Proton.
 
 ## EAC (CachyOS kernel) — experimental
 

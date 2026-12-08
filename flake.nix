@@ -238,6 +238,7 @@
         steam-cleanup = ./modules/steam-cleanup.nix;
         # Prototype, opt-in: not part of `default`.
         eac-cachyos = ./modules/eac-cachyos.nix;
+        epic-games-launcher = ./modules/epic-games-launcher.nix;
         default = {
           imports = with self.nixosModules; [
             mesa-git
