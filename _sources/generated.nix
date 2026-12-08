@@ -24,10 +24,10 @@
   };
   epic-games-launcher = {
     pname = "epic-games-launcher";
-    version = "0.130.0%2Bge0f031e";
+    version = "0.131.0%2Bg4f9ec1e";
     src = fetchurl {
-      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.130.0%2Bge0f031e/Linux/EpicGamesLauncher-x86_64.AppImage";
-      sha256 = "sha256-90JImWtCgARa4uLMTEXJhZRioAm7LFW39KMuJ3DqYT4=";
+      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.131.0%2Bg4f9ec1e/Linux/EpicGamesLauncher-x86_64.AppImage";
+      sha256 = "sha256-+5pDoUDrcXd1MKoAfrYYCLF8iLGzSFmlhq8L4T80YWY=";
     };
   };
   fluxer-desktop = {
@@ -102,15 +102,15 @@
   };
   mesa = {
     pname = "mesa";
-    version = "1b3cfd4035298bb141d8d14e4e45f34d1afb2ebd";
+    version = "3398915542dee896fe1c08ff1879096eb1e93db9";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "1b3cfd4035298bb141d8d14e4e45f34d1afb2ebd";
+      rev = "3398915542dee896fe1c08ff1879096eb1e93db9";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-F49qehYvQW1drykE0VRW7MlY5WWAoGWQiVx9kTmvoV8=";
+      sha256 = "sha256-LO46OmOD3lgVdbeb594goSctWNCjaeYdepqBoMfRu/4=";
     };
     date = "2026-12-08";
   };
