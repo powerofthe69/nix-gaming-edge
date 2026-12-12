@@ -113,15 +113,15 @@
   };
   mesa = {
     pname = "mesa";
-    version = "8880aa9374c88441fa9dfbdc1ea9f3232e4c4507";
+    version = "da3f9ea9b11fc3cf1967a4893a6a78d284652d52";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "8880aa9374c88441fa9dfbdc1ea9f3232e4c4507";
+      rev = "da3f9ea9b11fc3cf1967a4893a6a78d284652d52";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-VWWtRS7PRlCxfOXbzsNYO0V+4qjfPFCNJhxEftAMUa0=";
+      sha256 = "sha256-bv+IHfjpkqg4Pw7HPJ0xdNpzYOzJSWkjBPWaz2WskT0=";
     };
     date = "2026-12-12";
   };
@@ -143,10 +143,10 @@
   };
   opengoal-launcher = {
     pname = "opengoal-launcher";
-    version = "2.11.2";
+    version = "2.12.0";
     src = fetchurl {
-      url = "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_amd64.AppImage";
-      sha256 = "sha256-hD1kDkvngfD7YxgnKtAqCm/YCimNZsYApYx8Cn5ZfY8=";
+      url = "https://github.com/open-goal/launcher/releases/download/v2.12.0/OpenGOAL-Launcher_2.12.0_amd64.AppImage";
+      sha256 = "sha256-IAvPZxmXmE4FfcTZ5iOK+RO8fj3c/3SV1Kl1VurqJsI=";
     };
   };
   pokemmo = {
@@ -191,17 +191,17 @@
   };
   vencord = {
     pname = "vencord";
-    version = "d2ca11f59747f1c4fb7c10a3fee62c2ef40186f2";
+    version = "7d6d15f29979cd557232362909290060dbc22cdc";
     src = fetchgit {
       url = "https://github.com/Vendicated/Vencord.git";
-      rev = "d2ca11f59747f1c4fb7c10a3fee62c2ef40186f2";
+      rev = "7d6d15f29979cd557232362909290060dbc22cdc";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-cpMJLNVFCONAGSRxY7Mq5SLnvzD0pLl4GzqRwunR/ek=";
+      sha256 = "sha256-3A1aV/3CHvabRc8+z43cW4NPAMoY4Dau30YxEg7zKHg=";
     };
-    date = "2026-12-08";
+    date = "2026-12-12";
   };
   vintagestory = {
     pname = "vintagestory";
