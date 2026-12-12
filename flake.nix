@@ -73,6 +73,9 @@
             pkgs':
             import ./pkgs/mesa-git {
               pkgs = pkgs';
+              directx-headers-src = nvSources.directx-headers.src // {
+                rev = nvSources.directx-headers.version;
+              };
               mesa-src = nvSources.mesa.src // {
                 rev = nvSources.mesa.version;
               };

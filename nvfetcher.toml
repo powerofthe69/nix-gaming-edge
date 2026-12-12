@@ -19,6 +19,11 @@ fetch.git = "https://gitlab.freedesktop.org/wayland/wayland.git"
 src.git = "https://gitlab.freedesktop.org/wayland/wayland-protocols.git"
 fetch.git = "https://gitlab.freedesktop.org/wayland/wayland-protocols.git"
 
+# DirectX-Headers - follow the tag mesa's own meson wrap pins (d3d12 needs it ahead of nixpkgs)
+[directx-headers]
+src.cmd = "curl -sfL https://gitlab.freedesktop.org/mesa/mesa/-/raw/main/subprojects/DirectX-Headers.wrap | sed -n 's/^revision *= *//p'"
+fetch.github = "microsoft/DirectX-Headers"
+
 # proton-cachyos (tracking github releases)
 # $ver = "cachyos-10.0-20251222-slr", filename = "proton-$ver-x86_64.tar.xz"
 [proton-cachyos]

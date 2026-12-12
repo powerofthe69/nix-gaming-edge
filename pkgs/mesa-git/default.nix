@@ -1,4 +1,5 @@
 {
+  directx-headers-src,
   libdrm-src,
   mesa-src,
   pkgs,
@@ -27,6 +28,7 @@ let
 
   # Get short commit hash for versioning
   # wayland's rev is a standard release number
+  directxHeadersVersion = lib.removePrefix "v" (directx-headers-src.rev or "unknown");
   mesaVersion = builtins.substring 0 7 (mesa-src.rev or "unknown");
   libdrmVersion = builtins.substring 0 7 (libdrm-src.rev or "unknown");
   waylandVersion = wayland-src.rev or "unknown";
@@ -136,6 +138,11 @@ let
       # 64-bit picks up the bumped wayland via latestPkgs
       basePkgs = if is32bit then pkgs.pkgsi686Linux else latestPkgs;
       gitLibdrm = if is32bit then libdrm32-git else libdrm-git;
+      # mesa's d3d12 driver requires newer DirectX-Headers than nixpkgs ships; follow mesa's wrap pin.
+      directx-headers-latest = basePkgs.directx-headers.overrideAttrs (old: {
+        version = "${directxHeadersVersion}";
+        src = directx-headers-src;
+      });
       # "all" minus earthqaic_experimental (Qualcomm Cloud AI): needs flatc + a Hexagon clang.
       gallium64 = lib.concatStringsSep "," [
         "asahi"
@@ -190,9 +197,10 @@ let
           let
             pname = x.pname or x.name or "";
           in
-          pname != "libdrm" && pname != "mesa-libgbm"
+          pname != "directx-headers" && pname != "libdrm" && pname != "mesa-libgbm"
         ) old.buildInputs)
         ++ [
+          directx-headers-latest
           pkgs.libdisplay-info
           gitLibdrm
         ];
