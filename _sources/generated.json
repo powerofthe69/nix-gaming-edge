@@ -14,6 +14,27 @@
         },
         "version": "1-2"
     },
+    "directx-headers": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "directx-headers",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "microsoft",
+            "repo": "DirectX-Headers",
+            "rev": "v1.620.2",
+            "sha256": "sha256-o6FvnPSk+02/Q2Wwhmyc7y97A9OD03VEB+ybMV7jgS4=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v1.620.2"
+    },
     "easyanticheat-eos": {
         "cargoLock": null,
         "date": null,
@@ -38,11 +59,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-otpwwaCJb3ShFzD2RjMVX2TATZDNzs7aLz9y3Ls5ddE=",
+            "sha256": "sha256-ioc7iCLSI9WW7iVOiUISyX/7Y/PG0fYdyOXD2qfBTk0=",
             "type": "url",
-            "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.132.0%2Bg6db2b82/Linux/EpicGamesLauncher-x86_64.AppImage"
+            "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Linux/EpicGamesLauncher-x86_64.AppImage"
         },
-        "version": "0.132.0%2Bg6db2b82"
+        "version": "0.134.0%2Bgbf12404"
     },
     "fluxer-desktop": {
         "cargoLock": null,
@@ -68,11 +89,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-8TPq2/iiRGW4QuXq5J7bMtUUMgYsX8JT72GZJO8W4ow=",
+            "sha256": "sha256-4BE81TxE9x9sC/oSKGuixzcrzm2VM5tZcMGRb76m8pY=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1205.230414/tar_gz"
+            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1209.174130/tar_gz"
         },
-        "version": "2026.1205.230414"
+        "version": "2026.1209.174130"
     },
     "fluxer-desktop-canary-darwin": {
         "cargoLock": null,
@@ -83,11 +104,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-PvzPSspRrhEk2Q+8E9srmBmNYX75T3/X/1kOwMAczlE=",
+            "sha256": "sha256-VMiwFpQaxHo2+BbyMLwaItiiUxanDBUKMMZr25MAdZE=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1205.230414/zip"
+            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1209.174130/zip"
         },
-        "version": "2026.1205.230414"
+        "version": "2026.1209.174130"
     },
     "fluxer-desktop-darwin": {
         "cargoLock": null,
@@ -171,7 +192,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-09",
+        "date": "2026-12-12",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -181,13 +202,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "c986c2d8a62ec228775f4c69497bb1a6a1aa4381",
-            "sha256": "sha256-G2yDrYkRF1JkHZZjvoiee3/mUgEuHcKE7KfJN88uy2I=",
+            "rev": "8880aa9374c88441fa9dfbdc1ea9f3232e4c4507",
+            "sha256": "sha256-VWWtRS7PRlCxfOXbzsNYO0V+4qjfPFCNJhxEftAMUa0=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "c986c2d8a62ec228775f4c69497bb1a6a1aa4381"
+        "version": "8880aa9374c88441fa9dfbdc1ea9f3232e4c4507"
     },
     "modengine3": {
         "cargoLock": null,
@@ -366,7 +387,7 @@
     },
     "wayland-protocols": {
         "cargoLock": null,
-        "date": "2026-11-23",
+        "date": "2026-12-10",
         "extract": null,
         "name": "wayland-protocols",
         "passthru": null,
@@ -376,12 +397,12 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "309f384d8811c424cee01fd91612c0c1b176ae36",
-            "sha256": "sha256-pNjVuIfM4z+LBYulXmwEs7bttWyg1FLniqmLocbWaMw=",
+            "rev": "18c75ca1ac8eb1aaa5f9ef0bb0ceaf01bf4fec95",
+            "sha256": "sha256-bFgR7ootATrFOJB5brH+hu428WSqSiMLEmb8HbUl6zE=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/wayland/wayland-protocols.git"
         },
-        "version": "309f384d8811c424cee01fd91612c0c1b176ae36"
+        "version": "18c75ca1ac8eb1aaa5f9ef0bb0ceaf01bf4fec95"
     }
 }

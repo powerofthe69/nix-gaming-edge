@@ -14,6 +14,17 @@
       sha256 = "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0=";
     };
   };
+  directx-headers = {
+    pname = "directx-headers";
+    version = "v1.620.2";
+    src = fetchFromGitHub {
+      owner = "microsoft";
+      repo = "DirectX-Headers";
+      rev = "v1.620.2";
+      fetchSubmodules = false;
+      sha256 = "sha256-o6FvnPSk+02/Q2Wwhmyc7y97A9OD03VEB+ybMV7jgS4=";
+    };
+  };
   easyanticheat-eos = {
     pname = "easyanticheat-eos";
     version = "20261202.123531";
@@ -24,10 +35,10 @@
   };
   epic-games-launcher = {
     pname = "epic-games-launcher";
-    version = "0.132.0%2Bg6db2b82";
+    version = "0.134.0%2Bgbf12404";
     src = fetchurl {
-      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.132.0%2Bg6db2b82/Linux/EpicGamesLauncher-x86_64.AppImage";
-      sha256 = "sha256-otpwwaCJb3ShFzD2RjMVX2TATZDNzs7aLz9y3Ls5ddE=";
+      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Linux/EpicGamesLauncher-x86_64.AppImage";
+      sha256 = "sha256-ioc7iCLSI9WW7iVOiUISyX/7Y/PG0fYdyOXD2qfBTk0=";
     };
   };
   fluxer-desktop = {
@@ -40,18 +51,18 @@
   };
   fluxer-desktop-canary = {
     pname = "fluxer-desktop-canary";
-    version = "2026.1205.230414";
+    version = "2026.1209.174130";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1205.230414/tar_gz";
-      sha256 = "sha256-8TPq2/iiRGW4QuXq5J7bMtUUMgYsX8JT72GZJO8W4ow=";
+      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1209.174130/tar_gz";
+      sha256 = "sha256-4BE81TxE9x9sC/oSKGuixzcrzm2VM5tZcMGRb76m8pY=";
     };
   };
   fluxer-desktop-canary-darwin = {
     pname = "fluxer-desktop-canary-darwin";
-    version = "2026.1205.230414";
+    version = "2026.1209.174130";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1205.230414/zip";
-      sha256 = "sha256-PvzPSspRrhEk2Q+8E9srmBmNYX75T3/X/1kOwMAczlE=";
+      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1209.174130/zip";
+      sha256 = "sha256-VMiwFpQaxHo2+BbyMLwaItiiUxanDBUKMMZr25MAdZE=";
     };
   };
   fluxer-desktop-darwin = {
@@ -102,17 +113,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "c986c2d8a62ec228775f4c69497bb1a6a1aa4381";
+    version = "8880aa9374c88441fa9dfbdc1ea9f3232e4c4507";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "c986c2d8a62ec228775f4c69497bb1a6a1aa4381";
+      rev = "8880aa9374c88441fa9dfbdc1ea9f3232e4c4507";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-G2yDrYkRF1JkHZZjvoiee3/mUgEuHcKE7KfJN88uy2I=";
+      sha256 = "sha256-VWWtRS7PRlCxfOXbzsNYO0V+4qjfPFCNJhxEftAMUa0=";
     };
-    date = "2026-12-09";
+    date = "2026-12-12";
   };
   modengine3 = {
     pname = "modengine3";
@@ -215,16 +226,16 @@
   };
   wayland-protocols = {
     pname = "wayland-protocols";
-    version = "309f384d8811c424cee01fd91612c0c1b176ae36";
+    version = "18c75ca1ac8eb1aaa5f9ef0bb0ceaf01bf4fec95";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/wayland/wayland-protocols.git";
-      rev = "309f384d8811c424cee01fd91612c0c1b176ae36";
+      rev = "18c75ca1ac8eb1aaa5f9ef0bb0ceaf01bf4fec95";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-pNjVuIfM4z+LBYulXmwEs7bttWyg1FLniqmLocbWaMw=";
+      sha256 = "sha256-bFgR7ootATrFOJB5brH+hu428WSqSiMLEmb8HbUl6zE=";
     };
-    date = "2026-11-23";
+    date = "2026-12-10";
   };
 }
