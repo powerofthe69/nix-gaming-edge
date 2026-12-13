@@ -74,11 +74,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-l/MmsdHOYPvS2EjR/7M0/oFL7bllzZSsLz5BtaWubYY=",
+            "sha256": "sha256-3CxFGXgyiJni8s+GBCTgqR5qg00qMbL4894w+aGPAVs=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/stable/linux/x64/2026.1206.41017/tar_gz"
+            "url": "https://pkgs.fluxer.com/desktop/stable/linux/x64/2026.1213.22759/tar_gz"
         },
-        "version": "2026.1206.41017"
+        "version": "2026.1213.22759"
     },
     "fluxer-desktop-canary": {
         "cargoLock": null,
@@ -89,11 +89,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-4BE81TxE9x9sC/oSKGuixzcrzm2VM5tZcMGRb76m8pY=",
+            "sha256": "sha256-Kvj8eg8N0/1kphOxvqFSgh53xcncgRasdKrBGsxzg6M=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1209.174130/tar_gz"
+            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1213.22758/tar_gz"
         },
-        "version": "2026.1209.174130"
+        "version": "2026.1213.22758"
     },
     "fluxer-desktop-canary-darwin": {
         "cargoLock": null,
@@ -104,11 +104,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-VMiwFpQaxHo2+BbyMLwaItiiUxanDBUKMMZr25MAdZE=",
+            "sha256": "sha256-sNOlVGzlSuePr48gz8DctmO/CPAiW0goKl7/uWB/HF4=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1209.174130/zip"
+            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1213.22758/zip"
         },
-        "version": "2026.1209.174130"
+        "version": "2026.1213.22758"
     },
     "fluxer-desktop-darwin": {
         "cargoLock": null,
@@ -119,11 +119,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-gx7DAT86WoKwSp12r7ZBXIb6cqRT74dmZv7qsybE3UA=",
+            "sha256": "sha256-wi9hPUw2Ht9draf65DsTrO0Do0TOhrdzIjXDIu0S4BQ=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/stable/darwin/arm64/2026.1206.41017/zip"
+            "url": "https://pkgs.fluxer.com/desktop/stable/darwin/arm64/2026.1213.22759/zip"
         },
-        "version": "2026.1206.41017"
+        "version": "2026.1213.22759"
     },
     "hytale-launcher": {
         "cargoLock": null,
@@ -192,7 +192,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-12",
+        "date": "2026-12-13",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -202,13 +202,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "da3f9ea9b11fc3cf1967a4893a6a78d284652d52",
-            "sha256": "sha256-bv+IHfjpkqg4Pw7HPJ0xdNpzYOzJSWkjBPWaz2WskT0=",
+            "rev": "dbfb907dbf0dcc32f49434c7d4d1ba81876ad280",
+            "sha256": "sha256-h2aBEqp+fELYxxKUf0tCHhlRgAybAdSYDz3tSkLbM4M=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "da3f9ea9b11fc3cf1967a4893a6a78d284652d52"
+        "version": "dbfb907dbf0dcc32f49434c7d4d1ba81876ad280"
     },
     "modengine3": {
         "cargoLock": null,
@@ -249,11 +249,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-IAvPZxmXmE4FfcTZ5iOK+RO8fj3c/3SV1Kl1VurqJsI=",
+            "sha256": "sha256-qUohysZZ/O4ZIyzPIZSp9I+w4cBajnxEzWShup7hdPU=",
             "type": "url",
-            "url": "https://github.com/open-goal/launcher/releases/download/v2.12.0/OpenGOAL-Launcher_2.12.0_amd64.AppImage"
+            "url": "https://github.com/open-goal/launcher/releases/download/v2.12.1/OpenGOAL-Launcher_2.12.1_amd64.AppImage"
         },
-        "version": "2.12.0"
+        "version": "2.12.1"
     },
     "pokemmo": {
         "cargoLock": null,

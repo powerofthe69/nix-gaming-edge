@@ -43,34 +43,34 @@
   };
   fluxer-desktop = {
     pname = "fluxer-desktop";
-    version = "2026.1206.41017";
+    version = "2026.1213.22759";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/stable/linux/x64/2026.1206.41017/tar_gz";
-      sha256 = "sha256-l/MmsdHOYPvS2EjR/7M0/oFL7bllzZSsLz5BtaWubYY=";
+      url = "https://pkgs.fluxer.com/desktop/stable/linux/x64/2026.1213.22759/tar_gz";
+      sha256 = "sha256-3CxFGXgyiJni8s+GBCTgqR5qg00qMbL4894w+aGPAVs=";
     };
   };
   fluxer-desktop-canary = {
     pname = "fluxer-desktop-canary";
-    version = "2026.1209.174130";
+    version = "2026.1213.22758";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1209.174130/tar_gz";
-      sha256 = "sha256-4BE81TxE9x9sC/oSKGuixzcrzm2VM5tZcMGRb76m8pY=";
+      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1213.22758/tar_gz";
+      sha256 = "sha256-Kvj8eg8N0/1kphOxvqFSgh53xcncgRasdKrBGsxzg6M=";
     };
   };
   fluxer-desktop-canary-darwin = {
     pname = "fluxer-desktop-canary-darwin";
-    version = "2026.1209.174130";
+    version = "2026.1213.22758";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1209.174130/zip";
-      sha256 = "sha256-VMiwFpQaxHo2+BbyMLwaItiiUxanDBUKMMZr25MAdZE=";
+      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1213.22758/zip";
+      sha256 = "sha256-sNOlVGzlSuePr48gz8DctmO/CPAiW0goKl7/uWB/HF4=";
     };
   };
   fluxer-desktop-darwin = {
     pname = "fluxer-desktop-darwin";
-    version = "2026.1206.41017";
+    version = "2026.1213.22759";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/stable/darwin/arm64/2026.1206.41017/zip";
-      sha256 = "sha256-gx7DAT86WoKwSp12r7ZBXIb6cqRT74dmZv7qsybE3UA=";
+      url = "https://pkgs.fluxer.com/desktop/stable/darwin/arm64/2026.1213.22759/zip";
+      sha256 = "sha256-wi9hPUw2Ht9draf65DsTrO0Do0TOhrdzIjXDIu0S4BQ=";
     };
   };
   hytale-launcher = {
@@ -113,17 +113,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "da3f9ea9b11fc3cf1967a4893a6a78d284652d52";
+    version = "dbfb907dbf0dcc32f49434c7d4d1ba81876ad280";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "da3f9ea9b11fc3cf1967a4893a6a78d284652d52";
+      rev = "dbfb907dbf0dcc32f49434c7d4d1ba81876ad280";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-bv+IHfjpkqg4Pw7HPJ0xdNpzYOzJSWkjBPWaz2WskT0=";
+      sha256 = "sha256-h2aBEqp+fELYxxKUf0tCHhlRgAybAdSYDz3tSkLbM4M=";
     };
-    date = "2026-12-12";
+    date = "2026-12-13";
   };
   modengine3 = {
     pname = "modengine3";
@@ -143,10 +143,10 @@
   };
   opengoal-launcher = {
     pname = "opengoal-launcher";
-    version = "2.12.0";
+    version = "2.12.1";
     src = fetchurl {
-      url = "https://github.com/open-goal/launcher/releases/download/v2.12.0/OpenGOAL-Launcher_2.12.0_amd64.AppImage";
-      sha256 = "sha256-IAvPZxmXmE4FfcTZ5iOK+RO8fj3c/3SV1Kl1VurqJsI=";
+      url = "https://github.com/open-goal/launcher/releases/download/v2.12.1/OpenGOAL-Launcher_2.12.1_amd64.AppImage";
+      sha256 = "sha256-qUohysZZ/O4ZIyzPIZSp9I+w4cBajnxEzWShup7hdPU=";
     };
   };
   pokemmo = {
