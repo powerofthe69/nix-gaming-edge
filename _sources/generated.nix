@@ -159,18 +159,18 @@
   };
   proton-cachyos = {
     pname = "proton-cachyos";
-    version = "cachyos-11.0-20261015-slr";
+    version = "cachyos-11.0-20261203-slr";
     src = fetchurl {
-      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261015-slr/proton-cachyos-11.0-20261015-slr-x86_64.tar.xz";
-      sha256 = "sha256-NeFuq2NnJOPteqji28M+uOEC4MY7vCi1o5r1RMddW9M=";
+      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261203-slr/proton-cachyos-11.0-20261203-slr-x86_64.tar.xz";
+      sha256 = "sha256-1DVVtQvzMyRL08Y3KHMBqGcD+PhZHW6dw3Mjvpux40s=";
     };
   };
   proton-cachyos-x86_64-v3 = {
     pname = "proton-cachyos-x86_64-v3";
-    version = "cachyos-11.0-20261015-slr";
+    version = "cachyos-11.0-20261203-slr";
     src = fetchurl {
-      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261015-slr/proton-cachyos-11.0-20261015-slr-x86_64_v3.tar.xz";
-      sha256 = "sha256-TxJb19LHJNx9LQVTykLxjGcCKmAG6GKf5/eNFgqevfs=";
+      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261203-slr/proton-cachyos-11.0-20261203-slr-x86_64_v3.tar.xz";
+      sha256 = "sha256-81GiyylbgexgKtoL9WND2oI8Sb2FYsloA2L3BY7okuI=";
     };
   };
   pseudoregalia-rando = {
@@ -191,17 +191,17 @@
   };
   vencord = {
     pname = "vencord";
-    version = "7d6d15f29979cd557232362909290060dbc22cdc";
+    version = "a27255465f7c22389c6347a666dce4d70153e520";
     src = fetchgit {
       url = "https://github.com/Vendicated/Vencord.git";
-      rev = "7d6d15f29979cd557232362909290060dbc22cdc";
+      rev = "a27255465f7c22389c6347a666dce4d70153e520";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-3A1aV/3CHvabRc8+z43cW4NPAMoY4Dau30YxEg7zKHg=";
+      sha256 = "sha256-4y7Mm00mZXm76rScR35XFLNsfYLvIoBkrUn4H13Hq/8=";
     };
-    date = "2026-12-12";
+    date = "2026-12-13";
   };
   vintagestory = {
     pname = "vintagestory";
