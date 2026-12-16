@@ -202,13 +202,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "c13ab2b3e7ba7ebff35fdce5d6234c490241da4c",
-            "sha256": "sha256-e26fiQ0yXIB38ssCwqnSnOfu6elQUNwDD5hzhVDqjjM=",
+            "rev": "96936b0eae6189538a40c5fe9db19b942601c15d",
+            "sha256": "sha256-2kV7uJ59sVqCWynaYhRwx/wnrPcVZDBdNQo9xn6tcsg=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "c13ab2b3e7ba7ebff35fdce5d6234c490241da4c"
+        "version": "96936b0eae6189538a40c5fe9db19b942601c15d"
     },
     "modengine3": {
         "cargoLock": null,
