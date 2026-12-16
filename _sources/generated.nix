@@ -35,10 +35,10 @@
   };
   epic-games-launcher = {
     pname = "epic-games-launcher";
-    version = "0.135.0%2Bg3516e57";
+    version = "0.136.1%2Bg832208c";
     src = fetchurl {
-      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.135.0%2Bg3516e57/Linux/EpicGamesLauncher-x86_64.AppImage";
-      sha256 = "sha256-OZFVu6lagjwkVp61XESEEWo7RN66c5X6wNijNaN2eRQ=";
+      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.136.1%2Bg832208c/Linux/EpicGamesLauncher-x86_64.AppImage";
+      sha256 = "sha256-uojeRgLTjtApDHfcdUdwi1hTpXTvWwEoKw6IWfEJqmA=";
     };
   };
   fluxer-desktop = {
@@ -113,17 +113,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "5b2fa8e69af3ea7ef93fe7c33eebec87710c2cbf";
+    version = "c13ab2b3e7ba7ebff35fdce5d6234c490241da4c";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "5b2fa8e69af3ea7ef93fe7c33eebec87710c2cbf";
+      rev = "c13ab2b3e7ba7ebff35fdce5d6234c490241da4c";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-wyRoaXJiKCkeeUK/lqMSm4fa4WJT+c9RJHLDNxka0N0=";
+      sha256 = "sha256-e26fiQ0yXIB38ssCwqnSnOfu6elQUNwDD5hzhVDqjjM=";
     };
-    date = "2026-12-14";
+    date = "2026-12-16";
   };
   modengine3 = {
     pname = "modengine3";
@@ -151,10 +151,10 @@
   };
   pokemmo = {
     pname = "pokemmo";
-    version = "322543241";
+    version = "325579246";
     src = fetchurl {
       url = "https://pokemmo.com/download_file/1/";
-      sha256 = "sha256-xPd2yH6Xnl2Ih1oW7OImhXh+2to800BI/Llqx3ouBpA=";
+      sha256 = "sha256-0siOCju7Mwv4NTSdqhvZkBnmlB3DnSEsUwhE5DVZdIw=";
     };
   };
   proton-cachyos = {
