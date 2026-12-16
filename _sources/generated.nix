@@ -35,10 +35,10 @@
   };
   epic-games-launcher = {
     pname = "epic-games-launcher";
-    version = "0.136.1%2Bg832208c";
+    version = "0.137.0%2Bgee72a20";
     src = fetchurl {
-      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.136.1%2Bg832208c/Linux/EpicGamesLauncher-x86_64.AppImage";
-      sha256 = "sha256-uojeRgLTjtApDHfcdUdwi1hTpXTvWwEoKw6IWfEJqmA=";
+      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.137.0%2Bgee72a20/Linux/EpicGamesLauncher-x86_64.AppImage";
+      sha256 = "sha256-sKJ2BK8FEena4bUV+bBC0bgB6j8x0WIpoP0ti9uKmN0=";
     };
   };
   fluxer-desktop = {
@@ -113,15 +113,15 @@
   };
   mesa = {
     pname = "mesa";
-    version = "96936b0eae6189538a40c5fe9db19b942601c15d";
+    version = "f702359c6e4e87c84475586d2998e388f16e3e2e";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "96936b0eae6189538a40c5fe9db19b942601c15d";
+      rev = "f702359c6e4e87c84475586d2998e388f16e3e2e";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-2kV7uJ59sVqCWynaYhRwx/wnrPcVZDBdNQo9xn6tcsg=";
+      sha256 = "sha256-afEtWGfEz1d2A1+XsnPXOoF/3fSA5V6gPJjlFdtQWTc=";
     };
     date = "2026-12-16";
   };
@@ -159,18 +159,18 @@
   };
   proton-cachyos = {
     pname = "proton-cachyos";
-    version = "cachyos-11.0-20261203-slr";
+    version = "cachyos-11.0-20261204-slr";
     src = fetchurl {
-      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261203-slr/proton-cachyos-11.0-20261203-slr-x86_64.tar.xz";
-      sha256 = "sha256-1DVVtQvzMyRL08Y3KHMBqGcD+PhZHW6dw3Mjvpux40s=";
+      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261204-slr/proton-cachyos-11.0-20261204-slr-x86_64.tar.xz";
+      sha256 = "sha256-FsfOWMUTeSEOgMbqkN9oi4a8rnv+OCSs99VYRGorXPk=";
     };
   };
   proton-cachyos-x86_64-v3 = {
     pname = "proton-cachyos-x86_64-v3";
-    version = "cachyos-11.0-20261203-slr";
+    version = "cachyos-11.0-20261204-slr";
     src = fetchurl {
-      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261203-slr/proton-cachyos-11.0-20261203-slr-x86_64_v3.tar.xz";
-      sha256 = "sha256-81GiyylbgexgKtoL9WND2oI8Sb2FYsloA2L3BY7okuI=";
+      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261204-slr/proton-cachyos-11.0-20261204-slr-x86_64_v3.tar.xz";
+      sha256 = "sha256-h11fT9gq/J8KEnAHMJL9hIVeMry3tIl59uTrLK+4cuk=";
     };
   };
   pseudoregalia-rando = {
