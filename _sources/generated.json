@@ -169,11 +169,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-HwFpVfMGTW0ui8KSYP62ps7hXAXOqGVqk1t1kNNNTMM=",
+            "sha256": "sha256-JaghjkGuXOTRzRzD6GvsHj2mEIbxEf8udTNBuUBxjHs=",
             "type": "url",
-            "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-7.3.7-3-x86_64.pkg.tar.zst"
+            "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-7.3.9-1-x86_64.pkg.tar.zst"
         },
-        "version": "7.3.7-3"
+        "version": "7.3.9-1"
     },
     "linux-cachyos-eac-headers": {
         "cargoLock": null,
@@ -184,11 +184,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ti47O9YNXcJ2No9Z6FB6GKnHRYm3Id+Hf8iPH+nbyF8=",
+            "sha256": "sha256-Ox0HmJlqeC9ym6cBy+F0kgIYy1oE5ZSG8ouDdy/Uvow=",
             "type": "url",
-            "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-headers-7.3.7-3-x86_64.pkg.tar.zst"
+            "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-headers-7.3.9-1-x86_64.pkg.tar.zst"
         },
-        "version": "7.3.7-3"
+        "version": "7.3.9-1"
     },
     "mesa": {
         "cargoLock": null,
@@ -202,13 +202,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "138e67accd601f4155c2668a806114cf3221e78a",
-            "sha256": "sha256-aIgZfjWrfv9WNjrNOZddO2qljBFjlJ0DFu/R4BzxbLc=",
+            "rev": "0d22f11ab69deb6861a0566fdf535ce80a5a45e3",
+            "sha256": "sha256-MkSq7vgfoMZxoiriudfyYQSCDY48TT/5+MPoPP+jzws=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "138e67accd601f4155c2668a806114cf3221e78a"
+        "version": "0d22f11ab69deb6861a0566fdf535ce80a5a45e3"
     },
     "modengine3": {
         "cargoLock": null,

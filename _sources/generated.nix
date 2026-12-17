@@ -97,31 +97,31 @@
   };
   linux-cachyos-eac = {
     pname = "linux-cachyos-eac";
-    version = "7.3.7-3";
+    version = "7.3.9-1";
     src = fetchurl {
-      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-7.3.7-3-x86_64.pkg.tar.zst";
-      sha256 = "sha256-HwFpVfMGTW0ui8KSYP62ps7hXAXOqGVqk1t1kNNNTMM=";
+      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-7.3.9-1-x86_64.pkg.tar.zst";
+      sha256 = "sha256-JaghjkGuXOTRzRzD6GvsHj2mEIbxEf8udTNBuUBxjHs=";
     };
   };
   linux-cachyos-eac-headers = {
     pname = "linux-cachyos-eac-headers";
-    version = "7.3.7-3";
+    version = "7.3.9-1";
     src = fetchurl {
-      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-headers-7.3.7-3-x86_64.pkg.tar.zst";
-      sha256 = "sha256-ti47O9YNXcJ2No9Z6FB6GKnHRYm3Id+Hf8iPH+nbyF8=";
+      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-eac-headers-7.3.9-1-x86_64.pkg.tar.zst";
+      sha256 = "sha256-Ox0HmJlqeC9ym6cBy+F0kgIYy1oE5ZSG8ouDdy/Uvow=";
     };
   };
   mesa = {
     pname = "mesa";
-    version = "138e67accd601f4155c2668a806114cf3221e78a";
+    version = "0d22f11ab69deb6861a0566fdf535ce80a5a45e3";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "138e67accd601f4155c2668a806114cf3221e78a";
+      rev = "0d22f11ab69deb6861a0566fdf535ce80a5a45e3";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-aIgZfjWrfv9WNjrNOZddO2qljBFjlJ0DFu/R4BzxbLc=";
+      sha256 = "sha256-MkSq7vgfoMZxoiriudfyYQSCDY48TT/5+MPoPP+jzws=";
     };
     date = "2026-12-17";
   };
