@@ -134,11 +134,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-OKUDciNlI/EMmYgwWbaOxDO+zBUuj32/FKzQtptRPaQ=",
+            "sha256": "sha256-HKOWlBdm5Sh4VqSFFMeyliyHbXhGMsgjhQays6hIQVw=",
             "type": "url",
-            "url": "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-2026.12.03-bbec887.zip"
+            "url": "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-2026.12.16-87a7459.zip"
         },
-        "version": "2026.12.03-bbec887"
+        "version": "2026.12.16-87a7459"
     },
     "libdrm": {
         "cargoLock": null,
@@ -192,7 +192,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -202,13 +202,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "0d22f11ab69deb6861a0566fdf535ce80a5a45e3",
-            "sha256": "sha256-MkSq7vgfoMZxoiriudfyYQSCDY48TT/5+MPoPP+jzws=",
+            "rev": "b5fa528e7454ef627760bf24ade1743848e88271",
+            "sha256": "sha256-kCMEUEmkAoSXQy2HRqMkaiiq7cFs5ne884tr6g1NJ2E=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "0d22f11ab69deb6861a0566fdf535ce80a5a45e3"
+        "version": "b5fa528e7454ef627760bf24ade1743848e88271"
     },
     "modengine3": {
         "cargoLock": null,
@@ -332,7 +332,7 @@
     },
     "vencord": {
         "cargoLock": null,
-        "date": "2026-12-13",
+        "date": "2026-12-18",
         "extract": null,
         "name": "vencord",
         "passthru": null,
@@ -342,13 +342,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "a27255465f7c22389c6347a666dce4d70153e520",
-            "sha256": "sha256-4y7Mm00mZXm76rScR35XFLNsfYLvIoBkrUn4H13Hq/8=",
+            "rev": "69557744dcd57933f60172bb725d8967eb2b1b9f",
+            "sha256": "sha256-cdekkQd9jmlXsJqjX3jasWRrwVut51/GYXfsZWMgC7A=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/Vendicated/Vencord.git"
         },
-        "version": "a27255465f7c22389c6347a666dce4d70153e520"
+        "version": "69557744dcd57933f60172bb725d8967eb2b1b9f"
     },
     "vintagestory": {
         "cargoLock": null,

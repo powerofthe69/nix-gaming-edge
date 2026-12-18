@@ -75,10 +75,10 @@
   };
   hytale-launcher = {
     pname = "hytale-launcher";
-    version = "2026.12.03-bbec887";
+    version = "2026.12.16-87a7459";
     src = fetchurl {
-      url = "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-2026.12.03-bbec887.zip";
-      sha256 = "sha256-OKUDciNlI/EMmYgwWbaOxDO+zBUuj32/FKzQtptRPaQ=";
+      url = "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-2026.12.16-87a7459.zip";
+      sha256 = "sha256-HKOWlBdm5Sh4VqSFFMeyliyHbXhGMsgjhQays6hIQVw=";
     };
   };
   libdrm = {
@@ -113,17 +113,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "0d22f11ab69deb6861a0566fdf535ce80a5a45e3";
+    version = "b5fa528e7454ef627760bf24ade1743848e88271";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "0d22f11ab69deb6861a0566fdf535ce80a5a45e3";
+      rev = "b5fa528e7454ef627760bf24ade1743848e88271";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-MkSq7vgfoMZxoiriudfyYQSCDY48TT/5+MPoPP+jzws=";
+      sha256 = "sha256-kCMEUEmkAoSXQy2HRqMkaiiq7cFs5ne884tr6g1NJ2E=";
     };
-    date = "2026-12-17";
+    date = "2026-12-18";
   };
   modengine3 = {
     pname = "modengine3";
@@ -191,17 +191,17 @@
   };
   vencord = {
     pname = "vencord";
-    version = "a27255465f7c22389c6347a666dce4d70153e520";
+    version = "69557744dcd57933f60172bb725d8967eb2b1b9f";
     src = fetchgit {
       url = "https://github.com/Vendicated/Vencord.git";
-      rev = "a27255465f7c22389c6347a666dce4d70153e520";
+      rev = "69557744dcd57933f60172bb725d8967eb2b1b9f";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-4y7Mm00mZXm76rScR35XFLNsfYLvIoBkrUn4H13Hq/8=";
+      sha256 = "sha256-cdekkQd9jmlXsJqjX3jasWRrwVut51/GYXfsZWMgC7A=";
     };
-    date = "2026-12-13";
+    date = "2026-12-18";
   };
   vintagestory = {
     pname = "vintagestory";
