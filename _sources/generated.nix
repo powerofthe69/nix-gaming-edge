@@ -35,18 +35,18 @@
   };
   epic-games-launcher = {
     pname = "epic-games-launcher";
-    version = "0.137.0%2Bgee72a20";
+    version = "0.139.0%2Bg4a988bb";
     src = fetchurl {
-      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.137.0%2Bgee72a20/Linux/EpicGamesLauncher-x86_64.AppImage";
-      sha256 = "sha256-sKJ2BK8FEena4bUV+bBC0bgB6j8x0WIpoP0ti9uKmN0=";
+      url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.139.0%2Bg4a988bb/Linux/EpicGamesLauncher-x86_64.AppImage";
+      sha256 = "sha256-eHcryG8aTHtQbHEnKHfMn03povXDGllctU33U+fRe1M=";
     };
   };
   fluxer-desktop = {
     pname = "fluxer-desktop";
-    version = "2026.1213.22759";
+    version = "2026.1219.40327";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/stable/linux/x64/2026.1213.22759/tar_gz";
-      sha256 = "sha256-3CxFGXgyiJni8s+GBCTgqR5qg00qMbL4894w+aGPAVs=";
+      url = "https://pkgs.fluxer.com/desktop/stable/linux/x64/2026.1219.40327/tar_gz";
+      sha256 = "sha256-hH0G+M1Trl7BKgz9ezcy3HVgOJN426AtPSbVOH+YEhg=";
     };
   };
   fluxer-desktop-canary = {
@@ -67,10 +67,10 @@
   };
   fluxer-desktop-darwin = {
     pname = "fluxer-desktop-darwin";
-    version = "2026.1213.22759";
+    version = "2026.1219.40327";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/stable/darwin/arm64/2026.1213.22759/zip";
-      sha256 = "sha256-wi9hPUw2Ht9draf65DsTrO0Do0TOhrdzIjXDIu0S4BQ=";
+      url = "https://pkgs.fluxer.com/desktop/stable/darwin/arm64/2026.1219.40327/zip";
+      sha256 = "sha256-+6mdTbzOKXM8/LmfkIakn1wi1l6Q+E/OPLN2dfK9wq8=";
     };
   };
   hytale-launcher = {
@@ -113,17 +113,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "b5fa528e7454ef627760bf24ade1743848e88271";
+    version = "8deb2050a6269f166f66db934d8d6bb0ff1f6c37";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "b5fa528e7454ef627760bf24ade1743848e88271";
+      rev = "8deb2050a6269f166f66db934d8d6bb0ff1f6c37";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-kCMEUEmkAoSXQy2HRqMkaiiq7cFs5ne884tr6g1NJ2E=";
+      sha256 = "sha256-oH60mKwzmmiDdyz1fPisFLQtk9765+3We8P54BxiNUQ=";
     };
-    date = "2026-12-18";
+    date = "2026-12-19";
   };
   modengine3 = {
     pname = "modengine3";
