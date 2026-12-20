@@ -89,11 +89,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-Kvj8eg8N0/1kphOxvqFSgh53xcncgRasdKrBGsxzg6M=",
+            "sha256": "sha256-f0CJkyqwG9x1tYVak3az58bHIW6zyVQq6cpHfG5+WvY=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1213.22758/tar_gz"
+            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1220.72013/tar_gz"
         },
-        "version": "2026.1213.22758"
+        "version": "2026.1220.72013"
     },
     "fluxer-desktop-canary-darwin": {
         "cargoLock": null,
@@ -104,11 +104,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-sNOlVGzlSuePr48gz8DctmO/CPAiW0goKl7/uWB/HF4=",
+            "sha256": "sha256-iQqVWGTPmh1/R4hsiJ3sgBjDM9S/pjSy9s6uAKuZpzI=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1213.22758/zip"
+            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1220.72013/zip"
         },
-        "version": "2026.1213.22758"
+        "version": "2026.1220.72013"
     },
     "fluxer-desktop-darwin": {
         "cargoLock": null,
@@ -202,13 +202,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "8deb2050a6269f166f66db934d8d6bb0ff1f6c37",
-            "sha256": "sha256-oH60mKwzmmiDdyz1fPisFLQtk9765+3We8P54BxiNUQ=",
+            "rev": "2cb8e8d37358242a068e7449ced9058890141538",
+            "sha256": "sha256-YmHq9h/81F3AGeYfsCLT1cjWz21Rmt/0gGyUu+EdgTU=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "8deb2050a6269f166f66db934d8d6bb0ff1f6c37"
+        "version": "2cb8e8d37358242a068e7449ced9058890141538"
     },
     "modengine3": {
         "cargoLock": null,

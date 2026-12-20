@@ -51,18 +51,18 @@
   };
   fluxer-desktop-canary = {
     pname = "fluxer-desktop-canary";
-    version = "2026.1213.22758";
+    version = "2026.1220.72013";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1213.22758/tar_gz";
-      sha256 = "sha256-Kvj8eg8N0/1kphOxvqFSgh53xcncgRasdKrBGsxzg6M=";
+      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1220.72013/tar_gz";
+      sha256 = "sha256-f0CJkyqwG9x1tYVak3az58bHIW6zyVQq6cpHfG5+WvY=";
     };
   };
   fluxer-desktop-canary-darwin = {
     pname = "fluxer-desktop-canary-darwin";
-    version = "2026.1213.22758";
+    version = "2026.1220.72013";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1213.22758/zip";
-      sha256 = "sha256-sNOlVGzlSuePr48gz8DctmO/CPAiW0goKl7/uWB/HF4=";
+      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1220.72013/zip";
+      sha256 = "sha256-iQqVWGTPmh1/R4hsiJ3sgBjDM9S/pjSy9s6uAKuZpzI=";
     };
   };
   fluxer-desktop-darwin = {
@@ -113,15 +113,15 @@
   };
   mesa = {
     pname = "mesa";
-    version = "8deb2050a6269f166f66db934d8d6bb0ff1f6c37";
+    version = "2cb8e8d37358242a068e7449ced9058890141538";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "8deb2050a6269f166f66db934d8d6bb0ff1f6c37";
+      rev = "2cb8e8d37358242a068e7449ced9058890141538";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-oH60mKwzmmiDdyz1fPisFLQtk9765+3We8P54BxiNUQ=";
+      sha256 = "sha256-YmHq9h/81F3AGeYfsCLT1cjWz21Rmt/0gGyUu+EdgTU=";
     };
     date = "2026-12-19";
   };
