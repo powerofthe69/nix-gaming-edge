@@ -51,18 +51,18 @@
   };
   fluxer-desktop-canary = {
     pname = "fluxer-desktop-canary";
-    version = "2026.1220.72013";
+    version = "2026.1220.172125";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1220.72013/tar_gz";
-      sha256 = "sha256-f0CJkyqwG9x1tYVak3az58bHIW6zyVQq6cpHfG5+WvY=";
+      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1220.172125/tar_gz";
+      sha256 = "sha256-tDaLR3H2ToZlQi/ewDFI5IO4m2/dBq3YezVPP9lUz90=";
     };
   };
   fluxer-desktop-canary-darwin = {
     pname = "fluxer-desktop-canary-darwin";
-    version = "2026.1220.72013";
+    version = "2026.1220.172125";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1220.72013/zip";
-      sha256 = "sha256-iQqVWGTPmh1/R4hsiJ3sgBjDM9S/pjSy9s6uAKuZpzI=";
+      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1220.172125/zip";
+      sha256 = "sha256-f3WgkfkJ1fzNzpmd5+OinEE2d2h/4DcnK6yMe5ooAb0=";
     };
   };
   fluxer-desktop-darwin = {
@@ -113,17 +113,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "2cb8e8d37358242a068e7449ced9058890141538";
+    version = "4c94de19e92b32989cf61b598c52a995694ac56f";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "2cb8e8d37358242a068e7449ced9058890141538";
+      rev = "4c94de19e92b32989cf61b598c52a995694ac56f";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-YmHq9h/81F3AGeYfsCLT1cjWz21Rmt/0gGyUu+EdgTU=";
+      sha256 = "sha256-A0cUFDjAFdXceWWlEsTlcuMskb7NDhoxXGAxJwuF2oY=";
     };
-    date = "2026-12-19";
+    date = "2026-12-21";
   };
   modengine3 = {
     pname = "modengine3";
@@ -183,10 +183,10 @@
   };
   systemd-boot-cachyos-signed = {
     pname = "systemd-boot-cachyos-signed";
-    version = "262.2_1-1";
+    version = "262.3_1-1";
     src = fetchurl {
-      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst";
-      sha256 = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY=";
+      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.3_1-1-x86_64.pkg.tar.zst";
+      sha256 = "sha256-wGxqrph0uej9h2hjPMWVxVhuuk4eyBoIhDkYUqgc6qQ=";
     };
   };
   vencord = {

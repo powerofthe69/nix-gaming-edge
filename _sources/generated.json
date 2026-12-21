@@ -89,11 +89,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-f0CJkyqwG9x1tYVak3az58bHIW6zyVQq6cpHfG5+WvY=",
+            "sha256": "sha256-tDaLR3H2ToZlQi/ewDFI5IO4m2/dBq3YezVPP9lUz90=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1220.72013/tar_gz"
+            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1220.172125/tar_gz"
         },
-        "version": "2026.1220.72013"
+        "version": "2026.1220.172125"
     },
     "fluxer-desktop-canary-darwin": {
         "cargoLock": null,
@@ -104,11 +104,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-iQqVWGTPmh1/R4hsiJ3sgBjDM9S/pjSy9s6uAKuZpzI=",
+            "sha256": "sha256-f3WgkfkJ1fzNzpmd5+OinEE2d2h/4DcnK6yMe5ooAb0=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1220.72013/zip"
+            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1220.172125/zip"
         },
-        "version": "2026.1220.72013"
+        "version": "2026.1220.172125"
     },
     "fluxer-desktop-darwin": {
         "cargoLock": null,
@@ -192,7 +192,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-19",
+        "date": "2026-12-21",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -202,13 +202,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "2cb8e8d37358242a068e7449ced9058890141538",
-            "sha256": "sha256-YmHq9h/81F3AGeYfsCLT1cjWz21Rmt/0gGyUu+EdgTU=",
+            "rev": "4c94de19e92b32989cf61b598c52a995694ac56f",
+            "sha256": "sha256-A0cUFDjAFdXceWWlEsTlcuMskb7NDhoxXGAxJwuF2oY=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "2cb8e8d37358242a068e7449ced9058890141538"
+        "version": "4c94de19e92b32989cf61b598c52a995694ac56f"
     },
     "modengine3": {
         "cargoLock": null,
@@ -324,11 +324,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY=",
+            "sha256": "sha256-wGxqrph0uej9h2hjPMWVxVhuuk4eyBoIhDkYUqgc6qQ=",
             "type": "url",
-            "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst"
+            "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.3_1-1-x86_64.pkg.tar.zst"
         },
-        "version": "262.2_1-1"
+        "version": "262.3_1-1"
     },
     "vencord": {
         "cargoLock": null,
