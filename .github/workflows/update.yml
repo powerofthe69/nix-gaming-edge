@@ -67,8 +67,10 @@ jobs:
         run: |
           REV=$(jq -r .mesa.src.rev _sources/generated.json)
           WORK_DIR=$(mktemp -d)
-          curl -sL "https://gitlab.freedesktop.org/mesa/mesa/-/archive/$REV/mesa-$REV.tar.gz" \
-            | tar xz -C "$WORK_DIR" --strip-components=1 --wildcards "*/subprojects/*.wrap"
+          git -C "$WORK_DIR" init -q
+          git -C "$WORK_DIR" sparse-checkout set --no-cone '/subprojects/*.wrap'
+          git -C "$WORK_DIR" fetch -q --depth 1 --filter=blob:none https://gitlab.freedesktop.org/mesa/mesa.git "$REV"
+          git -C "$WORK_DIR" checkout -q FETCH_HEAD
           ./pkgs/mesa-git/update-wraps.py "$WORK_DIR"
           rm -rf "$WORK_DIR"
 
