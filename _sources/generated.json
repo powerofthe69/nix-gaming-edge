@@ -89,11 +89,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-T2n4N62eCZ3CxCDtUSFSiglbHUIRarmaGxI6p6eyzUs=",
+            "sha256": "sha256-ttb2f3jfZfr58CdqUNMed1ift1W5YPNs9hxo43Kjlzs=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1222.24308/tar_gz"
+            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1222.150843/tar_gz"
         },
-        "version": "2026.1222.24308"
+        "version": "2026.1222.150843"
     },
     "fluxer-desktop-canary-darwin": {
         "cargoLock": null,
@@ -192,7 +192,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -202,13 +202,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "ec5742c87057b8e282168f4618d89f56b43516b8",
-            "sha256": "sha256-RDGpAkoPWd9DPN4dqTNZFhKKy4crd2s5paPJ7syDuFU=",
+            "rev": "9677ca31ef5bf2a05ac2b93a87f7936a4fdfd5e8",
+            "sha256": "sha256-cC74UlFUkoZUsR0/BLaYD9QD4g5pQF+YxP2zgUp9JSE=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "ec5742c87057b8e282168f4618d89f56b43516b8"
+        "version": "9677ca31ef5bf2a05ac2b93a87f7936a4fdfd5e8"
     },
     "modengine3": {
         "cargoLock": null,
@@ -219,11 +219,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-8xV53uv3W0cCBZaUtmS92JF8R3OrDCZnFcqPkuHpP8E=",
+            "sha256": "sha256-AoT+PnsiPz+NfPvWARkV85FjdelPQX3CZmE6EK3Puhc=",
             "type": "url",
-            "url": "https://github.com/garyttierney/me3/releases/download/v0.13.0/me3-linux-amd64.tar.gz"
+            "url": "https://github.com/garyttierney/me3/releases/download/v0.14.0/me3-linux-amd64.tar.gz"
         },
-        "version": "v0.13.0"
+        "version": "v0.14.0"
     },
     "oodle-lib": {
         "cargoLock": null,
@@ -359,11 +359,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-SDzGgnpQwIxcQczQJixvEiPBBOVMpxNcRmBSeNifXeE=",
+            "sha256": "sha256-4yehpQ5ltdhdHH962NjdvogcnBuTTvCrJPoLXga1IDY=",
             "type": "url",
-            "url": "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_1.22.7.tar.gz"
+            "url": "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_1.22.8.tar.gz"
         },
-        "version": "stable/vs_client_linux-x64_1.22.7"
+        "version": "stable/vs_client_linux-x64_1.22.8"
     },
     "wayland": {
         "cargoLock": null,

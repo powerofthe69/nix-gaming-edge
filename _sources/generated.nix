@@ -51,10 +51,10 @@
   };
   fluxer-desktop-canary = {
     pname = "fluxer-desktop-canary";
-    version = "2026.1222.24308";
+    version = "2026.1222.150843";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1222.24308/tar_gz";
-      sha256 = "sha256-T2n4N62eCZ3CxCDtUSFSiglbHUIRarmaGxI6p6eyzUs=";
+      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1222.150843/tar_gz";
+      sha256 = "sha256-ttb2f3jfZfr58CdqUNMed1ift1W5YPNs9hxo43Kjlzs=";
     };
   };
   fluxer-desktop-canary-darwin = {
@@ -113,24 +113,24 @@
   };
   mesa = {
     pname = "mesa";
-    version = "ec5742c87057b8e282168f4618d89f56b43516b8";
+    version = "9677ca31ef5bf2a05ac2b93a87f7936a4fdfd5e8";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "ec5742c87057b8e282168f4618d89f56b43516b8";
+      rev = "9677ca31ef5bf2a05ac2b93a87f7936a4fdfd5e8";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-RDGpAkoPWd9DPN4dqTNZFhKKy4crd2s5paPJ7syDuFU=";
+      sha256 = "sha256-cC74UlFUkoZUsR0/BLaYD9QD4g5pQF+YxP2zgUp9JSE=";
     };
-    date = "2026-12-22";
+    date = "2026-12-23";
   };
   modengine3 = {
     pname = "modengine3";
-    version = "v0.13.0";
+    version = "v0.14.0";
     src = fetchurl {
-      url = "https://github.com/garyttierney/me3/releases/download/v0.13.0/me3-linux-amd64.tar.gz";
-      sha256 = "sha256-8xV53uv3W0cCBZaUtmS92JF8R3OrDCZnFcqPkuHpP8E=";
+      url = "https://github.com/garyttierney/me3/releases/download/v0.14.0/me3-linux-amd64.tar.gz";
+      sha256 = "sha256-AoT+PnsiPz+NfPvWARkV85FjdelPQX3CZmE6EK3Puhc=";
     };
   };
   oodle-lib = {
@@ -205,10 +205,10 @@
   };
   vintagestory = {
     pname = "vintagestory";
-    version = "stable/vs_client_linux-x64_1.22.7";
+    version = "stable/vs_client_linux-x64_1.22.8";
     src = fetchurl {
-      url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_1.22.7.tar.gz";
-      sha256 = "sha256-SDzGgnpQwIxcQczQJixvEiPBBOVMpxNcRmBSeNifXeE=";
+      url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_1.22.8.tar.gz";
+      sha256 = "sha256-4yehpQ5ltdhdHH962NjdvogcnBuTTvCrJPoLXga1IDY=";
     };
   };
   wayland = {
