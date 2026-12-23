@@ -70,7 +70,7 @@ let
           ln -s "$new_file" "''${stem}.so"     # link-time lookup
         done
 
-        for outName in $outputs; do
+        for outName in $(getAllOutputNames); do
           d=''${!outName}
           [ -d "$d" ] || continue
           while IFS= read -r f; do
@@ -85,6 +85,14 @@ let
               patchelf --replace-needed "$n" "''${stem}_git.so.''${abi}" "$f"
             done
           done < <(find "$d" -type f)
+        done
+
+        # Fail to build if any library still wants the stock SONAMEs.
+        for f in "$out"/lib/libdrm*_git.so.*; do
+          if patchelf --print-needed "$f" | grep '^libdrm' | grep -qv '_git\.so\.'; then
+            echo "libdrm-git: $f still needs a stock libdrm SONAME" >&2
+            exit 1
+          fi
         done
       '';
     });
