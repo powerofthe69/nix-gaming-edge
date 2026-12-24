@@ -59,18 +59,18 @@
   };
   fluxer-desktop-canary-darwin = {
     pname = "fluxer-desktop-canary-darwin";
-    version = "2026.1220.172125";
+    version = "2026.1222.150843";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1220.172125/zip";
-      sha256 = "sha256-f3WgkfkJ1fzNzpmd5+OinEE2d2h/4DcnK6yMe5ooAb0=";
+      url = "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1222.150843/zip";
+      sha256 = "sha256-J2gIqTL0abOm/Qn38/49uu6SXQc8RI1lKDCV9loIY4E=";
     };
   };
   fluxer-desktop-darwin = {
     pname = "fluxer-desktop-darwin";
-    version = "2026.1219.40327";
+    version = "2026.1221.210856";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/stable/darwin/arm64/2026.1219.40327/zip";
-      sha256 = "sha256-+6mdTbzOKXM8/LmfkIakn1wi1l6Q+E/OPLN2dfK9wq8=";
+      url = "https://pkgs.fluxer.com/desktop/stable/darwin/arm64/2026.1221.210856/zip";
+      sha256 = "sha256-B227x1k+416tdzqA7pNxwVBayy64xzEXosbf9vgoI3o=";
     };
   };
   hytale-launcher = {
@@ -113,17 +113,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "29e53eee1b206b16b9edf5df9f124bee6e152f97";
+    version = "378259423449d7b45f335ae4c6b4b7d10ba61549";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "29e53eee1b206b16b9edf5df9f124bee6e152f97";
+      rev = "378259423449d7b45f335ae4c6b4b7d10ba61549";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-cJYJR6fSmzmPhlWm9rgKalbefrSl2G1TJksj+4DouYU=";
+      sha256 = "sha256-HdcPa5sptloxLWWYvqbbY0hg7iDFkV0BszdQsd99N08=";
     };
-    date = "2026-12-23";
+    date = "2026-12-24";
   };
   modengine3 = {
     pname = "modengine3";
@@ -143,10 +143,10 @@
   };
   opengoal-launcher = {
     pname = "opengoal-launcher";
-    version = "2.12.1";
+    version = "2.13.0";
     src = fetchurl {
-      url = "https://github.com/open-goal/launcher/releases/download/v2.12.1/OpenGOAL-Launcher_2.12.1_amd64.AppImage";
-      sha256 = "sha256-qUohysZZ/O4ZIyzPIZSp9I+w4cBajnxEzWShup7hdPU=";
+      url = "https://github.com/open-goal/launcher/releases/download/v2.13.0/OpenGOAL-Launcher_2.13.0_amd64.AppImage";
+      sha256 = "sha256-r74K+YBKvKGmv5+3y7ufAO+AdXJYxHe33+PfBLOJL1o=";
     };
   };
   pokemmo = {
@@ -183,10 +183,10 @@
   };
   systemd-boot-cachyos-signed = {
     pname = "systemd-boot-cachyos-signed";
-    version = "262.3_1-1";
+    version = "263_1-1";
     src = fetchurl {
-      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-262.3_1-1-x86_64.pkg.tar.zst";
-      sha256 = "sha256-wGxqrph0uej9h2hjPMWVxVhuuk4eyBoIhDkYUqgc6qQ=";
+      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-263_1-1-x86_64.pkg.tar.zst";
+      sha256 = "sha256-KBh93vyXQdOQ/HLkceLXDz0mv6l9pv5kT6Kzr1iNZLE=";
     };
   };
   vencord = {
