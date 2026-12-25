@@ -52,15 +52,18 @@ buildFHSEnv (
       fi
 
       # No FUSE inside the FHS env: extract once per AppImage revision and run from cache
+      # Extract from a copy without the AppImage magic, or binfmt hands it to appimage-run instead
       key="$(stat -c '%s-%Y' "$APPIMAGE_PATH")"
       APPDIR="$CACHE_DIR/$key"
       if [[ ! -x "$APPDIR/AppRun" ]]; then
         echo "Extracting Epic Games Launcher..." >&2
         find "$CACHE_DIR" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
         tmp="$(mktemp -d "$CACHE_DIR/.extract.XXXXXX")"
-        (cd "$tmp" && "$APPIMAGE_PATH" --appimage-extract >/dev/null)
+        cp "$APPIMAGE_PATH" "$tmp/launcher"
+        printf '\0\0\0' | dd of="$tmp/launcher" bs=1 seek=8 conv=notrunc status=none
+        (cd "$tmp" && ./launcher --appimage-extract >/dev/null)
         mv "$tmp/squashfs-root" "$APPDIR"
-        rmdir "$tmp"
+        rm -r "$tmp"
       fi
 
       ${lib.toShellVars extraEnv}
