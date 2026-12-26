@@ -151,6 +151,21 @@ let
         version = "${directxHeadersVersion}";
         src = directx-headers-src;
       });
+      # bindgen 0.73.2 emits opaque types for size_t in builtins (fwrite) with clang 23; fixed after release.
+      # Only patches 0.73.2, remove once nixpkgs is past it. https://github.com/rust-lang/rust-bindgen/issues/3509
+      rust-bindgen-fixed = basePkgs.rust-bindgen.override {
+        rust-bindgen-unwrapped = basePkgs.rust-bindgen-unwrapped.overrideAttrs (old: {
+          patches =
+            (old.patches or [ ])
+            ++ lib.optional (old.version == "0.73.2") (
+              pkgs.fetchpatch {
+                name = "bindgen-clang23-predefined-sugar.patch";
+                url = "https://github.com/rust-lang/rust-bindgen/commit/cbf5c0148d00373d3d6db73bc4f7e50260f66800.patch";
+                hash = "sha256-SM6mAzZtcfyxg7V32CK78nEOWqlY25ueQwLJKLdV2iM=";
+              }
+            );
+        });
+      };
       # "all" minus earthqaic_experimental (Qualcomm Cloud AI): needs flatc + a Hexagon clang.
       gallium64 = lib.concatStringsSep "," [
         "asahi"
@@ -182,10 +197,24 @@ let
     # which has been causing OOMs on my Actions runners.
     (basePkgs.mesa.override {
       python3Packages = basePkgs.python313Packages;
+      rust-bindgen = rust-bindgen-fixed;
     }).overrideAttrs (old: {
       pname = "mesa-git";
       version = "${mesaVersion}";
       src = mesa-src;
+
+      # Apply nixpkgs' patches ourselves, skipping backports that mesa main already contains.
+      patches = [ ];
+      prePatch = (old.prePatch or "") + ''
+        for p in ${lib.escapeShellArgs (map (p: "${p}") (old.patches or [ ]))}; do
+          if patch -p1 -R -f -s --fuzz=0 --dry-run < "$p" > /dev/null; then
+            echo "skipping $p: already in mesa main"
+          else
+            echo "applying $p"
+            patch -p1 -f < "$p"
+          fi
+        done
+      '';
 
       env = (old.env or { }) // {
         MESON_PACKAGE_CACHE_DIR = packageCache;
