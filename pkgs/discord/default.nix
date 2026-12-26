@@ -25,7 +25,14 @@ let
       version = vencordSrc.version;
       src = vencordSrc.src;
       patches = [ ];
-      postPatch = "";
+      # pnpm 11 and nixpkgs' pnpm 12.9 can't parse the `eslint:peer` override (needs 12.21+).
+      # Drop it, and `overrides:` too if that leaves it empty.
+      postPatch = ''
+        for f in pnpm-workspace.yaml pnpm-lock.yaml; do
+          sed -i -E '/^ +.?eslint:peer.?:/d' "$f"
+          sed -i -z -E 's/\noverrides:\n+([^ \n])/\n\1/' "$f"
+        done
+      '';
 
       pnpmDeps = pkgs.fetchPnpmDeps {
         inherit (finalAttrs)
