@@ -113,17 +113,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "378259423449d7b45f335ae4c6b4b7d10ba61549";
+    version = "83f308a58e9c16c5730690944be77f639149bb1d";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "378259423449d7b45f335ae4c6b4b7d10ba61549";
+      rev = "83f308a58e9c16c5730690944be77f639149bb1d";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-HdcPa5sptloxLWWYvqbbY0hg7iDFkV0BszdQsd99N08=";
+      sha256 = "sha256-4B9z5Hh6DyyDPFbyUwQq9BXidXv42Mkn1XRFzh4xz38=";
     };
-    date = "2026-12-24";
+    date = "2026-12-26";
   };
   modengine3 = {
     pname = "modengine3";
@@ -143,18 +143,18 @@
   };
   opengoal-launcher = {
     pname = "opengoal-launcher";
-    version = "2.13.0";
+    version = "2.13.1";
     src = fetchurl {
-      url = "https://github.com/open-goal/launcher/releases/download/v2.13.0/OpenGOAL-Launcher_2.13.0_amd64.AppImage";
-      sha256 = "sha256-r74K+YBKvKGmv5+3y7ufAO+AdXJYxHe33+PfBLOJL1o=";
+      url = "https://github.com/open-goal/launcher/releases/download/v2.13.1/OpenGOAL-Launcher_2.13.1_amd64.AppImage";
+      sha256 = "sha256-HIt6J82bKVGJS4EkAzEHMtlOQsRzUpYAeZoa4FP1q2A=";
     };
   };
   pokemmo = {
     pname = "pokemmo";
-    version = "325579246";
+    version = "332081338";
     src = fetchurl {
       url = "https://pokemmo.com/download_file/1/";
-      sha256 = "sha256-0siOCju7Mwv4NTSdqhvZkBnmlB3DnSEsUwhE5DVZdIw=";
+      sha256 = "sha256-FH/hfan1pkx8LaFwtaFl7HXuiGFidHdEURJbo/S+HgI=";
     };
   };
   proton-cachyos = {
@@ -191,17 +191,17 @@
   };
   vencord = {
     pname = "vencord";
-    version = "69557744dcd57933f60172bb725d8967eb2b1b9f";
+    version = "39263b01c71bc93d0c31dab5df4d28dfc99f29aa";
     src = fetchgit {
       url = "https://github.com/Vendicated/Vencord.git";
-      rev = "69557744dcd57933f60172bb725d8967eb2b1b9f";
+      rev = "39263b01c71bc93d0c31dab5df4d28dfc99f29aa";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-cdekkQd9jmlXsJqjX3jasWRrwVut51/GYXfsZWMgC7A=";
+      sha256 = "sha256-00mWA/0j2aoosRoN1Omurl6t1Ym1p/Ut+43f3OVy3OU=";
     };
-    date = "2026-12-18";
+    date = "2026-12-24";
   };
   vintagestory = {
     pname = "vintagestory";
