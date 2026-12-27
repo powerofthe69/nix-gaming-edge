@@ -113,15 +113,15 @@
   };
   mesa = {
     pname = "mesa";
-    version = "41c6f6ecd3991da0cbad71a7ef5e29d01357e224";
+    version = "34e5db8952f1ab54c9559cb9c8580ab6acd25218";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "41c6f6ecd3991da0cbad71a7ef5e29d01357e224";
+      rev = "34e5db8952f1ab54c9559cb9c8580ab6acd25218";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-SlEFHPhy1PvTKoFRhIfYhMpmumSq904fUaGr1y3X+p0=";
+      sha256 = "sha256-quAAbxfxOn4Tvh4jA2IiYqnJnWDOANO1QFC6bgdYAF8=";
     };
     date = "2026-12-27";
   };
