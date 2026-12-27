@@ -89,11 +89,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ttb2f3jfZfr58CdqUNMed1ift1W5YPNs9hxo43Kjlzs=",
+            "sha256": "sha256-s1FpvvlaR2OljK6A8U0n5klXiJlwDzgcTq5CAFu5DQU=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1222.150843/tar_gz"
+            "url": "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1227.11808/tar_gz"
         },
-        "version": "2026.1222.150843"
+        "version": "2026.1227.11808"
     },
     "fluxer-desktop-canary-darwin": {
         "cargoLock": null,
@@ -104,11 +104,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-J2gIqTL0abOm/Qn38/49uu6SXQc8RI1lKDCV9loIY4E=",
+            "sha256": "sha256-eltGAYJclnWM8+yo4oiEfX7Y2gZCjs7DibyTJ2E7BpI=",
             "type": "url",
-            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1222.150843/zip"
+            "url": "https://pkgs.fluxer.com/desktop/canary/darwin/arm64/2026.1227.11808/zip"
         },
-        "version": "2026.1222.150843"
+        "version": "2026.1227.11808"
     },
     "fluxer-desktop-darwin": {
         "cargoLock": null,
@@ -192,7 +192,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -202,13 +202,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "83f308a58e9c16c5730690944be77f639149bb1d",
-            "sha256": "sha256-4B9z5Hh6DyyDPFbyUwQq9BXidXv42Mkn1XRFzh4xz38=",
+            "rev": "41c6f6ecd3991da0cbad71a7ef5e29d01357e224",
+            "sha256": "sha256-SlEFHPhy1PvTKoFRhIfYhMpmumSq904fUaGr1y3X+p0=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "83f308a58e9c16c5730690944be77f639149bb1d"
+        "version": "41c6f6ecd3991da0cbad71a7ef5e29d01357e224"
     },
     "modengine3": {
         "cargoLock": null,
