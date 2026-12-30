@@ -51,10 +51,10 @@
   };
   fluxer-desktop-canary = {
     pname = "fluxer-desktop-canary";
-    version = "2026.1229.210432";
+    version = "2026.1230.170237";
     src = fetchurl {
-      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1229.210432/tar_gz";
-      sha256 = "sha256-rUoir0U7U/RgQRqsjdCOoyGEpiWoeVZoHfZkO/lfDEc=";
+      url = "https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1230.170237/tar_gz";
+      sha256 = "sha256-ry5JAiN1R1eXpW+0OxOLrPf4/CEFN9vuNFdcYyQd9Qo=";
     };
   };
   fluxer-desktop-canary-darwin = {
@@ -113,15 +113,15 @@
   };
   mesa = {
     pname = "mesa";
-    version = "2f8478ce085dfefc005033b0a0aa5eceab3844e6";
+    version = "466b755bf3dfa5470c7de5b6abd4579567d7ff31";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "2f8478ce085dfefc005033b0a0aa5eceab3844e6";
+      rev = "466b755bf3dfa5470c7de5b6abd4579567d7ff31";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-8y8OlYzFK680pDxg2uPtXlR2Wgj/vPQib/BBF4hR2NQ=";
+      sha256 = "sha256-53mDTdwQtiSwMLqxxfKscof2QhED8prGUFu/ibj2Koc=";
     };
     date = "2026-12-30";
   };
@@ -205,10 +205,10 @@
   };
   vintagestory = {
     pname = "vintagestory";
-    version = "stable/vs_client_linux-x64_1.22.8";
+    version = "unstable/vs_client_linux-x64_1.23.0-rc.1";
     src = fetchurl {
-      url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_1.22.8.tar.gz";
-      sha256 = "sha256-4yehpQ5ltdhdHH962NjdvogcnBuTTvCrJPoLXga1IDY=";
+      url = "https://cdn.vintagestory.at/gamefiles/unstable/vs_client_linux-x64_1.23.0-rc.1.tar.gz";
+      sha256 = "sha256-fHeMt6w73mbqFT7NvH6bc0hF/eKRnZSgoXKXfoceVVQ=";
     };
   };
   wayland = {
