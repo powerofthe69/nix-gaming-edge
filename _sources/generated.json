@@ -192,7 +192,7 @@
     },
     "mesa": {
         "cargoLock": null,
-        "date": "2026-12-31",
+        "date": "2027-01-01",
         "extract": null,
         "name": "mesa",
         "passthru": null,
@@ -202,13 +202,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "c6a080ddd9ec2ab096cc7ead97fe4dca7eb892e6",
-            "sha256": "sha256-vh5C5J7ciEVMnzXJVf5GanHqFce2mXsV6u2Q/jgNzm0=",
+            "rev": "1ba831fe06e8863b7facc8737e230137874cb2f5",
+            "sha256": "sha256-Qx8eGyNrcIoYmqmbVNo0sfVVfe9RXpUBCQUtOppOk8g=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
         },
-        "version": "c6a080ddd9ec2ab096cc7ead97fe4dca7eb892e6"
+        "version": "1ba831fe06e8863b7facc8737e230137874cb2f5"
     },
     "modengine3": {
         "cargoLock": null,

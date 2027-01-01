@@ -113,17 +113,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "c6a080ddd9ec2ab096cc7ead97fe4dca7eb892e6";
+    version = "1ba831fe06e8863b7facc8737e230137874cb2f5";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "c6a080ddd9ec2ab096cc7ead97fe4dca7eb892e6";
+      rev = "1ba831fe06e8863b7facc8737e230137874cb2f5";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-vh5C5J7ciEVMnzXJVf5GanHqFce2mXsV6u2Q/jgNzm0=";
+      sha256 = "sha256-Qx8eGyNrcIoYmqmbVNo0sfVVfe9RXpUBCQUtOppOk8g=";
     };
-    date = "2026-12-31";
+    date = "2027-01-01";
   };
   modengine3 = {
     pname = "modengine3";
