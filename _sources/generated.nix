@@ -113,15 +113,15 @@
   };
   mesa = {
     pname = "mesa";
-    version = "44945d704522ab12da29e6ab039c437337e2ee10";
+    version = "c6a080ddd9ec2ab096cc7ead97fe4dca7eb892e6";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "44945d704522ab12da29e6ab039c437337e2ee10";
+      rev = "c6a080ddd9ec2ab096cc7ead97fe4dca7eb892e6";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-sRd+ftlCjw5pn3A2X9Olx/wOZZbCWqFp9pSP5Mj9I1Y=";
+      sha256 = "sha256-vh5C5J7ciEVMnzXJVf5GanHqFce2mXsV6u2Q/jgNzm0=";
     };
     date = "2026-12-31";
   };
@@ -151,10 +151,10 @@
   };
   pokemmo = {
     pname = "pokemmo";
-    version = "332081338";
+    version = "335302440";
     src = fetchurl {
       url = "https://pokemmo.com/download_file/1/";
-      sha256 = "sha256-FH/hfan1pkx8LaFwtaFl7HXuiGFidHdEURJbo/S+HgI=";
+      sha256 = "sha256-KPd5h6e9UbRMWg7SSf2H2cZi77o8WilMzCAl8XW+BiE=";
     };
   };
   proton-cachyos = {
@@ -183,10 +183,10 @@
   };
   systemd-boot-cachyos-signed = {
     pname = "systemd-boot-cachyos-signed";
-    version = "263_1-1";
+    version = "263_2-1";
     src = fetchurl {
-      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-263_1-1-x86_64.pkg.tar.zst";
-      sha256 = "sha256-KBh93vyXQdOQ/HLkceLXDz0mv6l9pv5kT6Kzr1iNZLE=";
+      url = "https://mirror.cachyos.org/repo/x86_64/cachyos/systemd-boot-cachyos-signed-263_2-1-x86_64.pkg.tar.zst";
+      sha256 = "sha256-wSeL1rIF6LgntdtvKxWmg8TvxOEhlGHlx+lkT32J/i0=";
     };
   };
   vencord = {

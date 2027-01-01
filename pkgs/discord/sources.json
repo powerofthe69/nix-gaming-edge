@@ -1,78 +1,78 @@
 {
   "distro": {
     "hash": "sha256-gDRxPuHigKG9K+8famQC8VyN9VunMSvd/l6eAkI4HvA=",
-    "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/full.distro"
+    "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/full.distro"
   },
   "kind": "distro",
   "modules": {
     "discord_cloudsync": {
       "hash": "sha256-/AzUWQdxZiBZvpbnIgaos/MYB3mdlarpmhK1jbTB4Ks=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_cloudsync/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_cloudsync/1/full.distro",
       "version": 1
     },
     "discord_desktop_core": {
       "hash": "sha256-rFODvaCKEwwyWwb3GaC0ozPLSj5Vt5DqsoO89tzjXOE=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_desktop_core/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_desktop_core/1/full.distro",
       "version": 1
     },
     "discord_dispatch": {
       "hash": "sha256-SshlHjJmvbBP2F4e1jhxA4VtRTWFH5hJJ0caaXKo6/M=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_dispatch/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_dispatch/1/full.distro",
       "version": 1
     },
     "discord_erlpack": {
       "hash": "sha256-AMnTDt/OVdr8Z4Xqkz8J9dfLWFTi8X+P9m7Qc61wm5U=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_erlpack/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_erlpack/1/full.distro",
       "version": 1
     },
     "discord_game_utils": {
       "hash": "sha256-Rd6D/AJ3KjDcCe/39aj8FMGkRe5F+FjmW8M1Li7GxPU=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_game_utils/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_game_utils/1/full.distro",
       "version": 1
     },
     "discord_krisp": {
       "hash": "sha256-w6crnnaZjcIgwKi7qUoZRGBx7xHKpGxxbhOHRGMizqs=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_krisp/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_krisp/1/full.distro",
       "version": 1
     },
     "discord_modules": {
       "hash": "sha256-er7y0lH/0wMYXuFRrucTgIrrrAtQxaJ6a8Aq9o9XB+8=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_modules/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_modules/1/full.distro",
       "version": 1
     },
     "discord_ndi": {
       "hash": "sha256-T/MceBMYurqOj6j03/AGXBNH1Znth+5UebXjhCVGTao=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_ndi/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_ndi/1/full.distro",
       "version": 1
     },
     "discord_rpc": {
       "hash": "sha256-E7IDAhllVoiuxY7UNVPilpzwVHNcbY3xmFaJIP5P3xY=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_rpc/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_rpc/1/full.distro",
       "version": 1
     },
     "discord_spellcheck": {
       "hash": "sha256-aUSw53kBHXv5QHUlKrYzaqLseIrrnYjWdQU/6bBdEsI=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_spellcheck/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_spellcheck/1/full.distro",
       "version": 1
     },
     "discord_sysimg": {
       "hash": "sha256-E2VMwVyloPqN+qysMwiE+1oN4uDtNZUVAhMItTbgwbw=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_sysimg/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_sysimg/1/full.distro",
       "version": 1
     },
     "discord_utils": {
       "hash": "sha256-ldEGaAhR3x9SoBkwFUIoeCjNdAvFTxMojnofwOYRl4o=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_utils/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_utils/1/full.distro",
       "version": 1
     },
     "discord_voice": {
       "hash": "sha256-b32xHMPcgF0142X9K51Tn+8l0fGOrmNxcSAXM93VA6w=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_voice/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_voice/1/full.distro",
       "version": 1
     },
     "discord_zstd": {
       "hash": "sha256-gyR0kXb24rnlP2d4MDsquH/maDsom6iFFflRcGyRkic=",
-      "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_zstd/1/full.distro",
+      "url": "https://dl.discordapp.net/distro/app/stable/linux/x64/1.0.177/discord_zstd/1/full.distro",
       "version": 1
     }
   },
