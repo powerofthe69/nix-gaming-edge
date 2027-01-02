@@ -113,17 +113,17 @@
   };
   mesa = {
     pname = "mesa";
-    version = "1ba831fe06e8863b7facc8737e230137874cb2f5";
+    version = "0a72b89a4fdcd5b4f70ecc698ba5651e66745d6a";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/mesa/mesa.git";
-      rev = "1ba831fe06e8863b7facc8737e230137874cb2f5";
+      rev = "0a72b89a4fdcd5b4f70ecc698ba5651e66745d6a";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-Qx8eGyNrcIoYmqmbVNo0sfVVfe9RXpUBCQUtOppOk8g=";
+      sha256 = "sha256-GAnlCb5m3GRCxxtJt4Hrh3ZHxUgoAYfZUDtEZMvzEfU=";
     };
-    date = "2027-01-01";
+    date = "2027-01-02";
   };
   modengine3 = {
     pname = "modengine3";
@@ -151,10 +151,10 @@
   };
   pokemmo = {
     pname = "pokemmo";
-    version = "335302440";
+    version = "335496798";
     src = fetchurl {
       url = "https://pokemmo.com/download_file/1/";
-      sha256 = "sha256-KPd5h6e9UbRMWg7SSf2H2cZi77o8WilMzCAl8XW+BiE=";
+      sha256 = "sha256-q6f2REO1Lh1dpkh7Vxc29Bf7LDreuN6OMD7Z3JCGJWc=";
     };
   };
   proton-cachyos = {
